@@ -5,7 +5,9 @@
 文件名 = chunk_id, 首行 = title。正文为 PDF 直抽纯文本, 含原书图注/编号噪声, 未清洗。
 ordinal 已留洞 (05/06/07/16 为删除的 umbrella 重复版), 是有意为之, 非缺失。
 
-成员清单 (ordinal | 文件 | 真实归属 section_path 末级 | 页码)
+下表"真实归属"列已固化为 manifest/jsonl 的 canonical_chapter 字段, 此处仅作人读镜像。
+
+成员清单 (ordinal | 文件 | canonical_chapter | 页码)
 01 | 版权信息.txt: 书名页+完整目录, 全书导航入口 | p2-42
 02 | 第三章将介绍蜡烛线图的绘图方法…: 第一章 引论 | p24-42
 03 | 第二章.txt: 第二章 历史背景 | p43-254
