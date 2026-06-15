@@ -20,7 +20,7 @@ chunk 命名: chunk-{ordinal:05d}-{title 派生 slug}, ordinal 为切分顺序�
 
 <known_issues>
 SECTION-DRIFT: section_path 与 title 大面积不符, 源自 PDF 书签解析噪声, 非内容错误
-DUP-HASH: 05/11, 06/12, 07/13, 16/18 成对同 hash, 分部分重切的产物, 去重前勿当独立章节
+DUP-HASH: [已解决] 原 05/06/07/16 为 umbrella 重复版, 已删, 保留 11/12/13/18 (章节归位版); ordinal 留洞为有意为之
 </known_issues>
 
 法则: 极简·稳定·导航·版本精确
