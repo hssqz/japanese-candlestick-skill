@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 DOJI_BODY_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别三星(极罕见反转, 3 根十字线)
 [POS]: tri-star 的第二层判别式具现; doji-star 的三线极致版 (三连十字 + 中峰/中谷)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

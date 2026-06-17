@@ -1,5 +1,5 @@
 # patterns/hanging-man/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 上吊线 (Hanging Man) 形态第一+二层验证产物。源自 raw/extracts/chunk-00009-第四章.txt。
 与锤子线 (hammer) 几何全等, 唯一分野: 趋势前提 up (看跌反转) vs down (看涨反转)。
@@ -13,4 +13,4 @@ verify-report.md: 第二层验证报告; 合成 POS4/4 NEG14/14 + 真实抽样�
 
 法则: 主张必有引用支撑·阈值标补定义·来源 chunk 注明·非投资建议·几何引共享库零魔数
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); sys.path 指向 long-legged-doji/
 [OUTPUT]: 合成正/负/边界例断言; __main__ 打印 "POS x/x NEG y/y" 与全绿判定
 [POS]: patterns/long-legged-doji/tests 第二层验证; 双长影十字 vs 短影十字/单影退化的可分性证明
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -31,7 +31,7 @@ POS = [
 
 # ── 负例: 随机 / 相似但不满足某一条 ──
 # 几何铁律: doji(开≈收) 时 upper+lower≈rng, 对称十字天然就是长腿。
-# 故"非长腿的十字"必须靠较大实体压低某一影或两影 → 此时已非完美十字。
+# 故"非长腿的标准十字"必须至少一侧影线未越过 LONG_SHADOW_R, 由 doji 兜底。
 NEG = [
     # 标准短影十字: body 占 0.4 腾不出双长影 (upper 0.3 不严格大于门槛, lower 0.3 同)
     # rng=10 body=4 upper=3 lower=3 → 上下影皆恰 0.30, 非"长长" → 非长腿

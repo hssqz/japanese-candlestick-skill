@@ -4,7 +4,7 @@
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别弃婴底部(底部反转, 3 根 K 线)
 [POS]: abandoned-baby-bottom 的第二层判别式具现; abandoned-baby-top 的镜像兄弟 (弃婴底看涨)
        是 doji-morning-star 的极端特例: 把"实体跳空"收紧为"全幅(含影线)孤立跳空"
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

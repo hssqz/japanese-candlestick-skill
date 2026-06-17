@@ -1,5 +1,5 @@
 # patterns/inverted-hammer/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 倒锤子线 (Inverted Hammer) 形态第一+二层验证产物。源自 raw/extracts/chunk-00010-第五章.txt。
 几何与流星线完全相同, 唯一区别在趋势前提 (倒锤=下跌后看涨底部反转; 流星=上涨后看跌顶部反转)。
@@ -13,4 +13,4 @@ verify-report.md: 第二层验证报告; 合成 POS5/5 NEG12/12 + 真实抽样�
 
 法则: 主张必有引用支撑·阈值标补定义·来源 chunk 注明·非投资建议·几何引共享库零魔数
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

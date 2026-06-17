@@ -87,4 +87,4 @@ ALL GREEN
 
 GATED: 不自评 verified, 交由上层裁定。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); sys.path 指向 inverted-hammer/
 [OUTPUT]: 合成正/负/边界例断言; __main__ 打印 "POS x/x NEG y/y" 与全绿判定
 [POS]: patterns/inverted-hammer/tests 第二层验证; 教科书典型 vs 相似不满足的可分性证明
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -2,8 +2,8 @@
 """
 [INPUT]: 依赖 ../rule 的 detect(); sys.path 指向 doji/
 [OUTPUT]: 合成正/负/边界例断言; __main__ 打印 "POS x/x NEG y/y" 与全绿判定
-[POS]: patterns/doji/tests 第二层验证; 标准十字线 vs 墓碑/蜻蜓/小实体/一字线的可分性证明
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[POS]: patterns/doji/tests 第二层验证; 标准十字线 vs 长腿/墓碑/蜻蜓/小实体/一字线的可分性证明
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,18 +14,18 @@ def bar(o, h, l, c):
     return {"open": o, "high": h, "low": l, "close": c}
 
 
-# ── 正例: 教科书典型标准十字线 (开≈收, 上下影皆存在) ──
+# ── 正例: 标准十字线 (开≈收, 上下影皆存在, 但未达到"双影皆长") ──
 POS = [
-    # 完美十字线: 开=收=10, 上影 2 下影 2, body_r=0
-    ("perfect symmetric doji",   [bar(10.0, 12.0, 8.0, 10.0)]),
-    # 开收仅差几分 (灵活性): 开 10.00 收 10.02, rng=4 body_r=0.005
-    ("near-equal open/close",    [bar(10.00, 12.00, 8.00, 10.02)]),
-    # 偏上影长但下影仍存在: rng=10 上影 7 下影 3 body_r≈0
-    ("longer upper, lower kept", [bar(10.0, 17.0, 7.0, 10.0)]),
-    # 偏下影长但上影仍存在: rng=10 下影 7 上影 3 body_r≈0
-    ("longer lower, upper kept", [bar(10.0, 13.0, 3.0, 10.0)]),
-    # body_r 略小于 0.10 边界内: rng=10 body=0.9 上影/下影各约 4.5
-    ("tiny body within limit",   [bar(10.0, 14.55, 4.65, 10.9)]),
+    # 偏上影长但下影只是中等: rng=10 上影 7 下影 3 body_r=0, 非双长影
+    ("upper long, lower medium", [bar(10.0, 17.0, 7.0, 10.0)]),
+    # 偏下影长但上影只是中等: rng=10 下影 7 上影 3 body_r=0, 非双长影
+    ("lower long, upper medium", [bar(10.0, 13.0, 3.0, 10.0)]),
+    # 开收仅差几分, 一侧影线不长: body_r=0.005, lower_r≈0.30
+    ("near-equal open/close",    [bar(10.00, 17.00, 7.00, 10.05)]),
+    # body_r 略小于 0.10 边界内, 下影低于长腿门槛
+    ("tiny body within limit",   [bar(10.0, 16.1, 7.5, 10.8)]),
+    # body_r 略小于 0.10 边界内, 上影低于长腿门槛
+    ("tiny body upper medium",   [bar(10.0, 13.3, 4.7, 10.8)]),
 ]
 
 # ── 负例: 随机 / 相似但不满足某一条 ──
@@ -34,6 +34,8 @@ NEG = [
     ("gravestone (no lower)", [bar(10.0, 14.0, 9.95, 10.0)]),
     # 蜻蜓十字线: 仅下影, 上影近无 (违反"上影存在")
     ("dragonfly (no upper)",  [bar(10.0, 10.05, 6.0, 10.0)]),
+    # 长腿十字线: 双影皆长, 应归 long-legged-doji, 不再归标准十字线
+    ("long-legged doji",      [bar(10.0, 15.0, 5.0, 10.0)]),
     # 小实体纺锤线: body_r 超 DOJI_BODY_R (0.10) 但上下影齐 (非十字)
     ("spinning top body",     [bar(10.0, 13.0, 7.0, 11.5)]),
     # 长实体大阳线: body 占满 (非十字)
@@ -59,8 +61,10 @@ BOUND = [
     ("upper_r 0.099 (no upper)", [bar(10.0, 10.99, 0.99, 10.0)]),
     # lower_r 恰小于 0.10 -> 下影几乎无, 蜻蜓系, 须 False: rng=10 下影 0.99
     ("lower_r 0.099 (no lower)", [bar(10.0, 19.01, 9.01, 10.0)]),
-    # body_r=0.09 < 0.10 且双影各约 0.455 -> 正例边界内, 须 True (作可分性反衬)
-    ("body_r 0.09 doji ok",      [bar(10.0, 15.45, 5.45, 10.9)], "flat", True),
+    # body_r≈0.09 < 0.10 且一侧影线不长 -> 正例边界内, 须 True (作可分性反衬)
+    ("body_r 0.09 doji ok",      [bar(10.0, 16.1, 7.5, 10.8)], "flat", True),
+    # 双影刚刚同时越过 LONG_SHADOW_R -> 长腿十字, 标准十字必须拒
+    ("both legs > 0.30",         [bar(10.0, 13.2, 6.8, 10.0)]),
 ]
 
 

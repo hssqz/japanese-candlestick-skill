@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自构造 OHLC 正/负/边界例
 [OUTPUT]: 可执行测试, __main__ 打印 "POS x/x NEG y/y" 与是否全绿
 [POS]: belt-hold-bearish 第二层合成验证; 正例=教科书开盘光头长阴线, 负例=相似但破要件
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

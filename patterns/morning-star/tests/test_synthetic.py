@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect()
 [OUTPUT]: 合成正/负/边界例断言, __main__ 打印 "POS x/x NEG y/y" + 是否全绿
 [POS]: morning-star 第二层验证的合成层 (真实抽样在同目录其余脚本/报告)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

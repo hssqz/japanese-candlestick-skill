@@ -91,4 +91,4 @@ b.o=7.99 < a.c=8.10 且 b.c=8.64 > a.o=8.26 → 实体完全吞没, 教科书级
 - 真实抽样命中数合理 ✓
 - **GATED: 不自评 verified, 提交人工复核。**
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

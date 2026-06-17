@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(); 依赖 ../thresholds 的 LONG_BODY_R/SMALL_BODY_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定看涨孕线 (Bullish Harami)
 [POS]: harami-bullish 的第二层判别式; 吞没(母包子)的反义形态, 与 harami-bearish 镜像
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

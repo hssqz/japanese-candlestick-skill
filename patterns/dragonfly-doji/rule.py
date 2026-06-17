@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 DOJI_BODY_R/TINY_SHADOW_R/LONG_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 蜻蜓十字线单根判别式
 [POS]: patterns/dragonfly-doji 第二层产物; 十字线家族"仅下影"变体, 是 hammer (长下影+小实体) 小实体收缩为零的极致版; gravestone-doji 的上下镜像
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

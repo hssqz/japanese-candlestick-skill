@@ -313,4 +313,4 @@
 *[INPUT]: 依赖 `patterns/<slug>/` 的 construction.md / signal.md / rule.py 验证产物*
 *[OUTPUT]: 9 个星线族形态的构造判别要点 + 原书买卖操作意见，供总路由 `SKILL.md` 调用*
 *[POS]: references/ 的第五章星线族详解，与 reversal/continuation/doji/formation.md 平级*
-*[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md*
+*[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md*

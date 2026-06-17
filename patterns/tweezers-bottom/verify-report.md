@@ -80,4 +80,4 @@ low diff ratio = 0.00205 (< NEAR_EQ=0.003)
 
 > 结论交由上层仲裁, 本报告不自评 verified。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

@@ -2,10 +2,10 @@
 """
 [INPUT]: 依赖 ../formations 的 swing_highs/swing_lows/near/arc_curvature, 依赖 ../candle 的 candle/trend_before,
          依赖 ../thresholds 的 TB_* 阈值组
-[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定一段长窗口内是否成形「塔形底」
+[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定一段长窗口内是否成形「底部 V 形反转」
 [POS]: tower-bottom 的第二层产物(图形相); 非峰计数型, 用「实体长度轮廓 + 碗形谷底」底座表达
-       「左塔长黑 - 中段小实体洼地 - 右塔长白」, 塔形顶的镜像; 区别于固定 N 根蜡烛 rule
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+       「左塔长黑 - 中段小实体洼地 - 右塔长白」, 顶部 V 形反转的镜像; 区别于固定 N 根蜡烛 rule
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys
@@ -17,7 +17,7 @@ import thresholds as T
 
 
 # ============================================================================
-#  塔形底 = 塔形顶的镜像。图形相, 非固定根, 非峰计数。判别落在「实体轮廓」层面:
+#  底部 V 形反转 = 顶部 V 形反转的镜像。图形相, 非固定根, 非峰计数。判别落在「实体轮廓」层面:
 #    1) 前期下跌    : 窗口处于下行/低价区 (底部反转语境前提)
 #    2) 左塔长黑    : 窗口左半须有一根「长黑实体」(空方最后倾泻, 筑左塔)
 #    3) 右塔长白    : 左塔之后须有一根「长白实体」, 且靠近窗口末端 (多方夺权, 完成形态)
@@ -64,7 +64,7 @@ def _long_white(cd, body_med):
 
 
 def detect(bars, trend=None):
-    """bars: 一段较长窗口(30~60 根 OHLC dict)。判定窗口内是否成形塔形底(末端完成)。"""
+    """bars: 一段较长窗口(30~60 根 OHLC dict)。判定窗口内是否成形底部 V 形反转(末端完成)。"""
     n = len(bars)
     if n < T.TB_MIN_BARS:
         return False
@@ -112,7 +112,7 @@ def detect(bars, trend=None):
         return False
 
     # —— 要件5a: 中间凹陷 — 中段不得高踞于两塔实体底之上 (洼地须坐落塔基附近或更低) ——
-    #   塔形底: 左长黑收在底、右长白开在底, 中段小实体在此塔基水平胶着 => 中段低点 <= 塔基(容差内).
+    #   底部 V 形反转: 左长黑收在底、右长白开在底, 中段小实体在此塔基水平胶着 => 中段低点 <= 塔基(容差内).
     #   反例(basin_not_concave): 小实体悬在塔身高处 => 中段低点远高于塔基 => 拒。
     mid_low = min(c["l"] for c in mid)
     left_body_low = min(cds[left_i]["o"], cds[left_i]["c"])

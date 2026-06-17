@@ -748,8 +748,8 @@
     "updated": "20260616"
   },
   "inverse-three-buddha": {
-    "cn": "倒三尊底",
-    "en": "Inverse Three Buddha",
+    "cn": "头肩底",
+    "en": "Head-and-Shoulders Bottom",
     "chunk": "chunk-00011-第六章.txt",
     "chapter": "第六章 其他反转形态",
     "chapter_ord": 6,
@@ -763,7 +763,17 @@
       "neg_fpr": 0.0,
       "real_hits_600519": 36
     },
-    "updated": "20260616"
+    "updated": "20260616",
+    "aliases_cn": [
+      "倒三尊底",
+      "倒三尊形态",
+      "倒头肩",
+      "倒头肩形"
+    ],
+    "aliases_en": [
+      "Inverse Three Buddha Bottom",
+      "Inverted Head-and-Shoulders"
+    ]
   },
   "rounding-top": {
     "cn": "圆形顶",
@@ -802,8 +812,8 @@
     "updated": "20260616"
   },
   "tower-top": {
-    "cn": "塔形顶",
-    "en": "Tower Top",
+    "cn": "顶部 V 形反转",
+    "en": "Spike Top",
     "chunk": "chunk-00011-第六章.txt",
     "chapter": "第六章 其他反转形态",
     "chapter_ord": 6,
@@ -817,11 +827,20 @@
       "neg_fpr": 0.0,
       "real_hits_600519": 20
     },
-    "updated": "20260616"
+    "updated": "20260616",
+    "aliases_cn": [
+      "塔形顶",
+      "塔形顶部形态",
+      "塔形反转顶部"
+    ],
+    "aliases_en": [
+      "Tower Top",
+      "Tower Reversal Top"
+    ]
   },
   "tower-bottom": {
-    "cn": "塔形底",
-    "en": "Tower Bottom",
+    "cn": "底部 V 形反转",
+    "en": "Spike Bottom",
     "chunk": "chunk-00011-第六章.txt",
     "chapter": "第六章 其他反转形态",
     "chapter_ord": 6,
@@ -835,6 +854,15 @@
       "neg_fpr": 0.0,
       "real_hits_600519": 11
     },
-    "updated": "20260616"
+    "updated": "20260616",
+    "aliases_cn": [
+      "塔形底",
+      "塔形底部形态",
+      "塔形反转底部"
+    ],
+    "aliases_en": [
+      "Tower Bottom",
+      "Tower Reversal Bottom"
+    ]
   }
 }

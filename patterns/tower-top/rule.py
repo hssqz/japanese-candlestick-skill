@@ -2,10 +2,10 @@
 """
 [INPUT]: 依赖 ../formations 的 swing_highs/swing_lows/near/arc_curvature, 依赖 ../candle 的 candle/trend_before,
          依赖 ../thresholds 的 TT_* 阈值组
-[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定一段长窗口内是否成形「塔形顶」
+[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定一段长窗口内是否成形「顶部 V 形反转」
 [POS]: tower-top 的第二层产物(图形相); 非峰计数型, 用「实体长度轮廓 + 拱形峰顶」底座表达
-       「左塔长白 - 中段小实体过渡区 - 右塔长黑」, 塔形底的上下镜像; 区别于固定 N 根蜡烛 rule
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+       「左塔长白 - 中段小实体过渡区 - 右塔长黑」, 底部 V 形反转的上下镜像; 区别于固定 N 根蜡烛 rule
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys
@@ -17,7 +17,7 @@ import thresholds as T
 
 
 # ============================================================================
-#  塔形顶 = 塔形底的上下镜像。图形相, 非固定根, 非峰计数。判别落在「实体轮廓」层面:
+#  顶部 V 形反转 = 底部 V 形反转的上下镜像。图形相, 非固定根, 非峰计数。判别落在「实体轮廓」层面:
 #    1) 前期上涨    : 左塔之前为可辨上涨 (顶部反转语境前提)
 #    2) 左塔长白    : 窗口左半须有一根「长白实体」(多方最后冲锋, 筑左塔)
 #    3) 右塔长黑    : 左塔之后须有一根「长黑实体」, 且靠近窗口末端 (空方夺权, 完成形态)
@@ -64,7 +64,7 @@ def _long_black(cd, body_med):
 
 
 def detect(bars, trend=None):
-    """bars: 一段较长窗口(30~60 根 OHLC dict)。判定窗口内是否成形塔形顶(末端完成)。"""
+    """bars: 一段较长窗口(30~60 根 OHLC dict)。判定窗口内是否成形顶部 V 形反转(末端完成)。"""
     n = len(bars)
     if n < T.TT_MIN_BARS:
         return False
@@ -112,7 +112,7 @@ def detect(bars, trend=None):
         return False
 
     # —— 要件5a: 中间凸起 — 中段不得低踞于两塔实体顶之下 (峰顶须坐落塔顶附近或更高) ——
-    #   塔形顶: 左长白收在顶、右长黑开在顶, 中段小实体在此塔顶水平胶着 => 中段高点 >= 塔顶(容差内).
+    #   顶部 V 形反转: 左长白收在顶、右长黑开在顶, 中段小实体在此塔顶水平胶着 => 中段高点 >= 塔顶(容差内).
     #   反例(basin_not_convex): 小实体悬在塔身低处 => 中段高点远低于塔顶 => 拒。
     mid_high = max(c["h"] for c in mid)
     left_body_high = max(cds[left_i]["o"], cds[left_i]["c"])
@@ -124,7 +124,7 @@ def detect(bars, trend=None):
     # —— 要件5b: 塔形区收盘拱形 (中部高于两端 = 凸顶双塔轮廓) ——
     #   只测「左塔→右塔」形态区, 不含上涨引导段; 否则长引导段把整窗压成单调上行,
     #   拱形被引导段淹没 (引导段是语境前提, 已由 _up_into 单独承担)。
-    #   arc_curvature: >0 碗形(底), <0 拱形(顶); 塔形顶须 <= -TT_ARC_MIN。
+    #   arc_curvature: >0 碗形(底), <0 拱形(顶); 顶部 V 形反转须 <= -TT_ARC_MIN。
     span = bars[left_i:right_i + 1]
     if arc_curvature(span) > -T.TT_ARC_MIN:
         return False

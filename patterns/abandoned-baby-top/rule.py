@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 DOJI_BODY_R/ABT_LONG_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别弃婴顶部形态(顶部反转, 3 根 K 线)
 [POS]: abandoned-baby-top 的第二层判别式具现; 十字黄昏星的极端特例, 以"双跳空 + 十字孤岛(影线互不接触)"为决定性骨架, 远比向上跳空两只乌鸦/夜星严苛
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

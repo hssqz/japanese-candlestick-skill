@@ -2,8 +2,8 @@
 """
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 DOJI_BODY_R/LONG_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 长腿十字线单根判别式
-[POS]: patterns/long-legged-doji 第二层产物; 十字线家族的"双长影"变体 (黄包车夫线), 与 doji(双短影)/gravestone(仅上影)/dragonfly(仅下影) 同源异貌
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[POS]: patterns/long-legged-doji 第二层产物; 十字线家族的"双长影"变体 (黄包车夫线), 与 doji(兜底基型)/gravestone(仅上影)/dragonfly(仅下影) 同源异貌
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -15,8 +15,8 @@ from thresholds import *
 #  长腿十字线 (Long-legged Doji) — construction.md 构造要件的代码具现
 #  实体退化为横线 (开≈收) + 上下影线"皆长" → 市场剧烈震荡却收回原点,
 #  "失去了方向感"。诨名"黄包车夫线"。
-#  与标准十字线的唯一几何分野: doji 要求两影皆 < LONG_SHADOW_R (不极端),
-#  long-legged 正是其补集 —— 两影皆 >= LONG_SHADOW_R (皆极长)。
+#  与标准十字线的唯一几何分野: long-legged 要求两影皆 > LONG_SHADOW_R;
+#  标准十字线只接收至少一侧未达长腿门槛的兜底十字, 从而避免同日重复命中。
 #  方向语义: 十字线本身中性 (北方/南方仅是趋势位置命名, 颜色无关),
 #            几何不吃 trend; trend 仅作上下文保留, 由调用方判定北/南含义。
 # ============================================================================

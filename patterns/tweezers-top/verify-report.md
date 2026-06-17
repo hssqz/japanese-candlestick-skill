@@ -66,4 +66,4 @@ rule.py 判别逻辑未改动。
 
 GATED: 三项皆满足, 但不自评 verified, 留待上层评审。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

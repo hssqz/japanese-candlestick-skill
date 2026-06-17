@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自带合成 OHLC 正/负/边界例
 [OUTPUT]: __main__ 跑全部断言, 打印 "POS x/x NEG y/y" + "ALL GREEN"/"FAILED", 全绿 exit 0
 [POS]: abandoned-baby-top 的合成验证; GATED 闸门: 正例须 100% 命中, 负例须 0 误报
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

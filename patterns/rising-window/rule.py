@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds (本形态不需阈值常量, 仅遵约定 import)
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别上升窗口 (Rising Window)
 [POS]: rising-window 的第二层判别式; 持续形态, 下降市镜像版为 falling-window
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

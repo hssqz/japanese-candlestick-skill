@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自造 OHLC 正反例, 无外部数据
 [OUTPUT]: 合成验证 — 正例100%命中 + 负例0误报 + 边界例; __main__ 打印 POS/NEG 统计
 [POS]: engulfing-bullish 第二层合成测试; 与 verify-report.md 互证
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -4,7 +4,7 @@
 [INPUT]: 依赖 ../rule.py 的 detect(); 依赖 ROOT/scripts/fetch_qfq.py 的 load_qfq(); 依赖 ROOT/patterns/candle.py 的 trend_before()
 [OUTPUT]: 合成正反例断言 + Tushare 真实抽样命中统计
 [POS]: upside-gap-two-crows 的第二层合成验证; 正例覆盖教科书完美形态, 负例覆盖每项硬判据的单独失效
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys

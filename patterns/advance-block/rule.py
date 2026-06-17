@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 SMALL_BODY_R/AB_SHRINK_R/AB_UPPER_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别前方受阻形态(白三兵衰退变体, 3 根 K 线)
 [POS]: advance-block 的第二层判别式具现; 白三兵(three-white-soldiers)的"上涨乏力"降格变体, 与停顿形态(stalling-pattern)同宗
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

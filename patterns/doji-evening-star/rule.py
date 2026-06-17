@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 LONG_BODY_R/DOJI_BODY_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别十字黄昏星(顶部反转, 3 根 K 线)
 [POS]: doji-evening-star 的第二层判别式具现; evening-star 的特例 (星线收缩为十字线)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

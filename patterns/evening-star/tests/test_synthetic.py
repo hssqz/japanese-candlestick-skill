@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自构造 OHLC 三元组
 [OUTPUT]: 合成正/负/边界例的 assert 套件; __main__ 打印 "POS x/x NEG y/y" 与全绿与否
 [POS]: evening-star 第二层验证的合成层; 真实抽样在 verify-report.md 另附
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

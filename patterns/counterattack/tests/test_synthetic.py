@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect()
 [OUTPUT]: 合成正/负/边界例断言; __main__ 打印 "POS x/x NEG y/y" 与全绿判定
 [POS]: counterattack 第二层合成测试; 看涨/看跌教科书典型 + 相似反例(刺透/乌云) + 阈值边界
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

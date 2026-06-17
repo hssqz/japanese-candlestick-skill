@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自造 OHLC 字典, 不触网
 [OUTPUT]: __main__ 跑合成正反例断言, 打印 "POS x/x NEG y/y" 与全绿标志
 [POS]: patterns/gravestone-doji 第二层产物; 墓碑十字线判别式的合成验证集
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -1,5 +1,5 @@
 # patterns/tri-star/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 三星 (Tri-star) 形态 — 极其罕见的反转, 连续 3 根十字线 (三连十字 + 中峰/中谷, 头肩顶/底类比)。源章节: 第八章 神奇的十字线 (chunk-00014)。
 doji-star 的三线极致版; 方向看 trend (up顶/down底, 互为镜像), 颜色无关。
@@ -14,4 +14,4 @@ verify-report.md: 第二层产物, 合成测试输出(全绿) + 真实抽样(600
 数据来源: raw/extracts/chunk-00014-第八章.txt (canonical_chapter: 第八章 神奇的十字线)
 法则: 几何用 ../candle·阈值用 ../thresholds·方向语义吃 trend·颜色无关·GATED 不自评 verified
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

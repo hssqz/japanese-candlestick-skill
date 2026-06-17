@@ -1,5 +1,5 @@
 # patterns/three-mountains/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 三山顶 (Three Mountains Top) 形态 — 长周期"图形相"顶部反转 (长期上升后三个近似等高摆动高点 + 末峰回落确认), 对应西方三重顶。源章节: 第六章 其他反转形态 (chunk-00012)。
 图形相: 用 ../formations 峰谷底座 (swing_highs), 非 ../candle 固定 N 根窗口。
@@ -14,4 +14,4 @@ verify-report.md: 第二层产物, 合成全绿 + 真实抽样 (600519:2 / 00000
 数据来源: raw/extracts/chunk-00012-第六章.txt (canonical_chapter: 第六章 其他反转形态)
 法则: 峰谷用 ../formations·阈值用 ../thresholds (TM_*)·图形相非固定窗口·GATED 不自评 verified
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

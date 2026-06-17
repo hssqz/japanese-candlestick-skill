@@ -1,5 +1,5 @@
 # raw/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: ../AGENTS.md
 
 ingest 流水线的全部产物。元数据与正文分离: 清单描述结构, extracts 承载内容。
 
@@ -10,4 +10,4 @@ extracts/: 20 个章节正文 .txt, 见子目录 CLAUDE.md
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

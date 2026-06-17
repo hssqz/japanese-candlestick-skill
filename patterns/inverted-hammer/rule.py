@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的全部阈值常量
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 倒锤子线单根判别式
 [POS]: patterns/inverted-hammer 第二层产物; 与 shooting_star 同形异趋势 (倒锤=下跌后看涨, 流星=上涨后看跌); 是 hammer 的上下镜像
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

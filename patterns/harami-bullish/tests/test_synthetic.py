@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect()
 [OUTPUT]: 合成正/负/边界例 + 趋势门控断言; __main__ 打印 POS/NEG 计数与 ALL GREEN/FAILED
 [POS]: harami-bullish 第二层验证的合成测试; GATED 闸门 = 正例100%命中 且 负例0误报
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

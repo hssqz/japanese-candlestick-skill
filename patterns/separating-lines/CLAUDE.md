@@ -1,5 +1,5 @@
 # patterns/separating-lines/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: ../AGENTS.md
 
 分手线 (Separating Lines) 形态第一+二层验证产物。源自 raw/extracts/chunk-00013-第七章.txt。
 本质: 反击线(counterattack)的镜像——同**开市价**(持续) vs 同**收市价**(反转)。
@@ -13,4 +13,4 @@ verify-report.md: 第二层验证报告; 合成 POS5/5 NEG14/14 ALL GREEN + 真�
 
 法则: 主张必有引用支撑·阈值标补定义·来源 chunk 注明·非投资建议·几何引共享库零魔数
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

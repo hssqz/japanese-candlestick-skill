@@ -55,7 +55,7 @@ Claude 会：**判趋势 → 定位形态族 → 核验构造（可调 `patterns
 | **星线族** | 第五章 | 9 | [`references/star.md`](./references/star.md) | 启明/黄昏星、十字星、流星、倒锤子、弃婴 |
 | **持续形态** | 第七章 | 6 | [`references/continuation.md`](./references/continuation.md) | 窗口/跳空、上升下降三法、分手线、跳空并列 |
 | **十字线族** | 第八章 | 5 | [`references/doji.md`](./references/doji.md) | 十字线、墓碑/蜻蜓/长腿十字、三星 |
-| **长周期图形** | 第六章 | 8 | [`references/formation.md`](./references/formation.md) | 大级别见顶见底：三山/头肩顶底、圆形顶底、塔形顶底 |
+| **长周期图形** | 第六章 | 8 | [`references/formation.md`](./references/formation.md) | 大级别见顶见底：三山/头肩顶底、圆形顶底、顶部/底部 V 形反转 |
 
 > 前四族是**固定窗口蜡烛形态**（1~5 根，`patterns/candle.py` 几何）；长周期图形是**数十根的图形相**（`patterns/formations.py` 峰谷检测），识别为启发式。
 > 已知边界：`high-wave`（高浪线）因抽取语料无「高浪」原文标 wontfix（不计入 50）；`rounding-top` / `pan-bottom` 因原书要求的跳空确认在 A 股前复权日线极罕见，真实近 0 命中（如实标注于 `verify-report.md`）。

@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的全部阈值常量
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 看涨捉腰带单根判别式
 [POS]: patterns/belt-hold-bullish 第二层产物; "开盘光脚阳线"的下跌后看涨变体, 与 belt-hold-bearish(上涨后) 同形异位
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

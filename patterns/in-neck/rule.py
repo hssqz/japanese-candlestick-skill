@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/SMALL_BODY_R/THRUSTING_MIN_PEN
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别切入线形态 (In-Neck Line)
 [POS]: in-neck 的第二层判别式; 刺透家族第二弱变体, 与 on-neck/thrusting/piercing 同族, 区别仅在白线收市的刺入深度
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

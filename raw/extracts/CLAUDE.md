@@ -1,5 +1,5 @@
 # raw/extracts/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: ../AGENTS.md
 
 16 个章节正文 .txt (已去重, 原 20 删 4 重复), 每个对应 manifest 的一条 chunk。
 文件名 = chunk_id, 首行 = title。正文为 PDF 直抽纯文本, 含原书图注/编号噪声, 未清洗。
@@ -27,4 +27,4 @@ ordinal 已留洞 (05/06/07/16 为删除的 umbrella 重复版), 是有意为之
 
 法则: 成员完整·一行一文件·父级链接·技术词前置
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

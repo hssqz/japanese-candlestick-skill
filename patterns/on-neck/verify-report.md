@@ -74,7 +74,7 @@ construction.md 与 rule.py 对齐核查:
 - [x] 第一根长阴: `a.bear and a.body_r > LONG_BODY_R(0.60)` ✓
 - [x] 第二根小白: `b.bull and b.body_r <= SMALL_BODY_R(0.34)` ✓
 - [x] 低开跳空: `b.o < a.l` ✓
-- [x] 贴颈容差: `|b.c - a.l| / a.l <= ON_NECK_TOL(0.01)` ✓ (±1% 相对带)
+- [x] 贴颈容差: `|b.c - a.l| / a.l <= ON_NECK_TOL(0.01)` 且 `b.c <= a.c` ✓ (±1% 相对带, 不进入黑实体)
 - [x] 信号方向: 看跌延续 (失败的底部反转), signal.md 一致 ✓
 
 ---
@@ -83,7 +83,7 @@ construction.md 与 rule.py 对齐核查:
 
 | 常量 | 值 | 来源 | 用途 |
 |------|-----|------|------|
-| ON_NECK_TOL | 0.01 | thresholds.py | 贴颈容差 ±1%, 守住与 in-neck 的分水岭 |
+| ON_NECK_TOL | 0.01 | thresholds.py | 贴颈容差 ±1%; 另以 `b.c <= a.c` 守住与 in-neck 的分水岭 |
 | LONG_BODY_R | 0.60 | thresholds.py | a 长阴最低实体占比 |
 | SMALL_BODY_R | 0.34 | thresholds.py | b 小白最高实体占比 |
 

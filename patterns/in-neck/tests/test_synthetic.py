@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自构造 OHLC 4 元组
 [OUTPUT]: 合成正/负/边界/趋势门控例的 assert 套件; __main__ 打印结构化结果与全绿状态
 [POS]: in-neck 第二层验证合成层
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

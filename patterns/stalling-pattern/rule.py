@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 SP_LONG_BODY_R/SP_SMALL_RATIO/SP_SHOULDER_FRAC/SMALL_BODY_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别停顿形态(深思形态, 白三兵衰退变体, 3 根 K 线)
 [POS]: stalling-pattern 的第二层判别式具现; 白三兵(three-white-soldiers)的"能量收束"降格变体, 与前方受阻(advance-block)同宗
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

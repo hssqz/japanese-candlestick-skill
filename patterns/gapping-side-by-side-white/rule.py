@@ -4,7 +4,7 @@
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别(向上)跳空并列阳线(看涨持续, 3 根 K 线)
 [POS]: gapping-side-by-side-white 的第二层判别式具现; 与 upside-gap-two-crows 同属"跳空+双子线"族,
        但本形态以"向上窗口未补 + 两白并列"为骨架, 是持续(非反转)信号; 仅实现向上(看涨)版, 向下版极罕见且对称
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

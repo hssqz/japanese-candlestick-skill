@@ -5,7 +5,7 @@
 [POS]: patterns 的"图形相"几何真相源, 被 formation 类 <slug>/rule.py 共享; 区别于 candle.py(固定窗口蜡烛原语)
        Tier-2 长形态(三山/三尊/三川/圆形/塔形等)是多根主观波峰大形态, 固定 N 根判别式验不了,
        故另立此峰谷检测底座, 在"摆动点(swing point)"层面表达规则。
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 
 

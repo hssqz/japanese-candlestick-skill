@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect; 纯合成 OHLC 序列, 无外部数据
 [OUTPUT]: 序列级正反例断言 + __main__ 打印 "POS x/x NEG y/y" 与 "ALL GREEN"
 [POS]: pan-bottom 第二层合成验证; 全绿 exit 0 为 l2_pass 的合成侧前置条件
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

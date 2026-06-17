@@ -4,7 +4,7 @@
 [OUTPUT]: 合成正例/负例/边界例断言; __main__ 打印 "POS x/x NEG y/y" 与全绿判定
 [POS]: rising-three-methods 第二层合成测试, 已按 loop 第2轮放宽规则重校准
        THREE_METHODS_LONG_R=0.50 / TOL=0.15 / 去掉 e.o>d.c 约束
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

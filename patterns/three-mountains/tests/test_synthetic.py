@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自构造序列级 OHLC 价格序列
 [OUTPUT]: 序列级合成正/负/边界例的 assert 套件; __main__ 打印 "POS x/x NEG y/y" 与 "ALL GREEN"
 [POS]: three-mountains 第二层验证的合成层; 图形相 → 正例构造含三山的整段价格序列, 真实抽样在 verify-report.md 另附
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

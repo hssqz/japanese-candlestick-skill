@@ -65,4 +65,4 @@ hanging_man / shooting_star 一脉 (几何之外吃趋势)。
 
 l2_pass = true。最终 verified 状态由 gate 裁定, 本报告不自评 verified。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

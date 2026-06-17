@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect; 自造序列级 OHLC
 [OUTPUT]: __main__ 跑合成正反例, 打印 "POS x/x NEG y/y" + "ALL GREEN", 全绿 exit 0
 [POS]: inverse-three-buddha 第二层验证的合成层; 序列级正例(三谷头肩底)/负例(单调/随机/谷数错/不等肩)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys
@@ -53,7 +53,7 @@ def main():
     neg = []
 
     # ===== 正例 =====
-    # P1 标准对称倒三尊底
+    # P1 标准对称头肩底
     pos.append(("standard", _inverse_three_buddha()))
     # P2 两肩轻微参差 (仍在容差内: 100 vs 104, 约4%)
     b = _inverse_three_buddha(shoulder=100.0, head=90.0, peak=108.0, end=111.0)

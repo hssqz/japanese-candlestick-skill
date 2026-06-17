@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 UGTC_LONG_R/UGTC_SMALL_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别向上跳空两只乌鸦(顶部反转, 3 根 K 线)
 [POS]: upside-gap-two-crows 的第二层判别式具现; 与三只乌鸦(three-black-crows)同为顶部"乌鸦"看跌族, 但本形态以"跳空+第3根吞没第2根但缺口未补"为骨架
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的全部阈值常量
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 上升三法 5 根 K 线判别式
 [POS]: rising-three-methods 的第二层产物, 持续形态; 与 falling-three-methods 严格镜像
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

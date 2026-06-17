@@ -5,7 +5,7 @@
          ROOT/scripts/fetch_qfq.load_qfq()
 [OUTPUT]: 合成正反边界测试 + Tushare 真实抽样; exit 0 全绿 / exit 1 失败
 [POS]: on-neck 第二层验证入口; 合成覆盖五类场景, 真实抽样覆盖三只 A 股
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 
 import os
@@ -110,6 +110,11 @@ def make_neg_cases():
     a, a_low = _make_long_bear()
     b = _make_small_bull_on_neck(a_low, offset_frac=ON_NECK_TOL * 3.0)
     cases.append(("NEG-1 b.c 进入 a 实体 (in-neck offset=TOL*3)", [a, b], "down", False))
+
+    # NEG-1b: b.c 仍在 a.l 容差带内, 但已经越过 a.c 进入黑实体 → 应归 in-neck, 非 on-neck
+    a = _bar(100.0, 101.0, 84.9, 85.0)
+    b = _bar(84.0, 88.0, 83.5, 85.1)
+    cases.append(("NEG-1b b.c 带内但进入黑实体", [a, b], "down", False))
 
     # NEG-2: b 收过 a 实体中点 (piercing line)
     a, a_low = _make_long_bear()

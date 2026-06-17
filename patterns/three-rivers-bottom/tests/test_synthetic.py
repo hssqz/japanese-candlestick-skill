@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect; 自造序列级 OHLC, 无外部数据
 [OUTPUT]: __main__ 跑全部断言, 打印 "POS x/x NEG y/y" 与 "ALL GREEN", 全绿 exit 0
 [POS]: three-rivers-bottom 的第一层合成验证 (序列级正反例 + 边界); Tushare 真实抽样另见 verify-report.md
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys

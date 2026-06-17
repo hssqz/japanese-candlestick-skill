@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-[INPUT]: 依赖 ../rule 的 detect (序列级塔形底判别)
+[INPUT]: 依赖 ../rule 的 detect (序列级底部 V 形反转判别)
 [OUTPUT]: __main__ 跑合成正反例, 打印 "POS x/x NEG y/y" 与 "ALL GREEN", 全绿 exit 0
 [POS]: tower-bottom 第二层合成验证; 序列级正例(造左塔长黑+小实体洼地+右塔长白)/
        负例(单调下跌/单调上涨/随机/缺右塔/缺洼地/无凹陷), 守住 GATED 闸门
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys
@@ -146,7 +146,7 @@ def make_basin_not_concave():
 # ============================================================================
 def run():
     pos = [
-        ("标准塔形底 basin=4",            make_tower_bottom(lead=12, basin=4)),
+        ("标准底部 V 形反转 basin=4",            make_tower_bottom(lead=12, basin=4)),
         ("洼地长(basin=8) 数周整固",       make_tower_bottom(lead=14, basin=8)),
         ("洼地短(basin=2) 边界",           make_tower_bottom(lead=15, basin=2)),
         ("更长引导 lead=20",              make_tower_bottom(lead=20, basin=5)),

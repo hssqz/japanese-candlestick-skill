@@ -1,4 +1,4 @@
-# 倒三尊底 (Inverse Three Buddha Bottom) — 第二层验证报告
+# 头肩底 (Head-and-Shoulders Bottom) — 第二层验证报告
 
 > 形态类别: 长周期"图形"(非固定根蜡烛), 底部反转, 三川底变体 = 倒头肩形 / 头肩底
 > 判别底座: 峰谷检测 (formations.swing_lows/swing_highs/near), 非 candle.py 固定窗口
@@ -11,7 +11,7 @@
 输入一段**较长窗口** (建议 30~60 根 OHLC)。四要件:
 
 1. **三谷成形**: swing_lows(k=ITB_SWING_K=3) 至少取到 3 个显著波谷; 在相邻三连里挑"中谷最低"的一组作 (左肩, 头, 右肩)。
-2. **头显著最低**: 头(中谷) <= min(两肩) * (1 - ITB_HEAD_MARGIN=1%) —— 区分倒三尊底(头显著低)与普通三川底(三谷齐平)。
+2. **头显著最低**: 头(中谷) <= min(两肩) * (1 - ITB_HEAD_MARGIN=1%) —— 区分头肩底(头显著低)与普通三川底(三谷齐平)。
 3. **两肩近似等高**: near(左肩, 右肩, tol=ITB_SHOULDER_TOL=6%) —— 头肩底两肩允许参差但须视觉对称。
 4. **颈线突破**: 窗口末端收市 >= 颈线, 颈线 = 两肩区间内反弹高点 (取区间最高 high)。代理书中"必须向上突破底部形态最高水平才证实筑底完成"。
 
@@ -82,4 +82,4 @@ exit 0。
 - 明确负例 (单调趋势 monotonic-up/down, 随机 random-walk): **0 误报**。
 - 据此 l2_pass 条件满足; 是否置 verified 交由人工审核闸门。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

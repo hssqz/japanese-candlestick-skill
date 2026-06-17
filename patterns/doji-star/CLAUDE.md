@@ -1,5 +1,5 @@
 # patterns/doji-star/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 十字星 (Doji Star) 形态 — 警告级反转, 连续 2 根 K 线 (较大趋势蜡烛 + 跳空十字)。源章节: 第五章 星线 (chunk-00010)。
 evening/morning-star 三线形态的二线核; 方向看 trend, 颜色无关。
@@ -14,4 +14,4 @@ verify-report.md: 第二层产物, 合成测试输出 + 真实抽样命中 (6005
 数据来源: raw/extracts/chunk-00010-第五章.txt (canonical_chapter: 第五章 星线)
 法则: 几何用 ../candle·阈值用 ../thresholds·方向语义吃 trend·颜色无关·GATED 不自评 verified
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

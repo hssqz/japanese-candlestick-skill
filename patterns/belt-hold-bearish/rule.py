@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 LONG_BODY_R/TINY_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别看跌捉腰带 (Bearish Belt-hold, 顶部看跌反转, 1 根 K 线)
 [POS]: belt-hold-bearish 的第二层判别式; 与 belt-hold-bullish 镜像 (看涨=阳线开盘即最低, 看跌=阴线开盘即最高)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

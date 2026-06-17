@@ -4,7 +4,7 @@
 [OUTPUT]: 合成正/负/边界/趋势门控例的 assert 套件; __main__ 打印结构化结果与全绿状态
 [POS]: falling-three-methods 第二层验证合成层 (loop 第2轮放宽规则重标定)
        新规则: THREE_METHODS_LONG_R=0.50, THREE_METHODS_TOL=0.15, 删除 e.o<d.c 约束
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

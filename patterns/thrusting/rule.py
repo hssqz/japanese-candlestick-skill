@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/THRUSTING_MIN_PEN
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别插入线形态 (Thrusting Line)
 [POS]: thrusting 的第二层判别式; 刺透家族第三档 (on-neck < in-neck < thrusting < piercing), 区别仅在白线收市刺入 a 黑实体的深度
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

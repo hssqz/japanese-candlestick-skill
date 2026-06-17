@@ -1,5 +1,5 @@
 # patterns/doji-morning-star/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: ../AGENTS.md
 
 十字启明星 (Doji Morning Star) 形态 — 底部反转, 连续 3 根 K 线。源章节: 第五章 星线 (chunk-00010)。
 morning-star (启明星) 的十字变体: 星线由"小实体(SMALL_BODY_R)"收缩为"十字线(DOJI_BODY_R)"; doji-evening-star (十字黄昏星) 的看涨镜像。
@@ -14,4 +14,4 @@ verify-report.md: 第二层产物, 合成测试输出 + 真实抽样命中 (6005
 数据来源: raw/extracts/chunk-00010-第五章.txt (canonical_chapter: 第五章 星线)
 法则: 几何用 ../candle·阈值用 ../thresholds·方向语义吃 trend='down'·星线判据用 DOJI_BODY_R·GATED 不自评 verified
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

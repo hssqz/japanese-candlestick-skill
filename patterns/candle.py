@@ -3,7 +3,7 @@
 [INPUT]: 无外部依赖, 纯函数 (接受 dict/Series-like 的 OHLC)
 [OUTPUT]: candle() 单根 K 线原语; trend_before() 趋势上下文判定
 [POS]: patterns 的几何真相源, 被所有 <slug>/rule.py 共享 import; 实现方案 §2/§3 的代码具现
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 
 # ============================================================================

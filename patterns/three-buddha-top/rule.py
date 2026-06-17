@@ -4,8 +4,8 @@
          依赖 ../thresholds 的 TBT_* / TM_* 阈值
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 判定长窗口内是否成形"三尊顶"图形
 [POS]: three-buddha-top 的第二层判别式 (图形相, 峰谷底座); 是 three-mountains 的特例 (+ 中峰最高/头肩约束),
-       与兄弟 inverse-three-buddha (倒三尊底) 上下对称
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+       与兄弟 inverse-three-buddha (头肩底) 上下对称
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys

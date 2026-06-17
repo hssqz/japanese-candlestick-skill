@@ -1,5 +1,5 @@
 # patterns/abandoned-baby-bottom/
-> L2 | 父级: ../CLAUDE.md
+> L2 | 父级: ../AGENTS.md
 
 弃婴底部 (Abandoned Baby Bottom) 形态 — 底部反转, 连续 3 根 K 线。源章节: 第五章 星线 (chunk-00010)。
 abandoned-baby-top (弃婴顶) 的看涨镜像兄弟; 是 doji-morning-star 的极端特例 (实体跳空收紧为全幅孤立跳空)。
@@ -14,4 +14,4 @@ verify-report.md: 第二层产物, 合成测试输出 (4/4, 13/13) + 真实抽�
 数据来源: raw/extracts/chunk-00010-第五章.txt (canonical_chapter: 第五章 星线)
 法则: 几何用 ../candle·阈值用 ../thresholds·方向语义吃 trend='down'·全幅孤岛是与启明星的分水岭·GATED 不自评 verified
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

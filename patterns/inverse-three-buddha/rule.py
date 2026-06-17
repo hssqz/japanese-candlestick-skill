@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 [INPUT]: 依赖 ../formations 的 swing_lows/swing_highs/near, ../thresholds 的 ITB_*
-[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool — 倒三尊底/头肩底 图形识别
+[OUTPUT]: 对外提供 detect(bars, trend=None) -> bool — 头肩底图形识别
 [POS]: inverse-three-buddha 的第二层判别式; 图形相(峰谷底座), 是 three-buddha-top 的上下镜像
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys
@@ -16,7 +16,7 @@ import thresholds as T                                               # noqa: E40
 
 
 # ============================================================================
-#  倒三尊底 (Inverse Three Buddha Bottom / Head-Shoulders Bottom)
+#  头肩底 (Head-and-Shoulders Bottom; 原书名 Inverse Three Buddha Bottom)
 #  图形相, 非固定 N 根: 三个摆动低点 = 左肩 / 头 / 右肩。
 #    要件1  恰能取到 >=3 个显著 swing_low, 取相邻三谷为候选
 #    要件2  中谷(头)最低 且 显著低于两肩 (ITB_HEAD_MARGIN)
@@ -59,7 +59,7 @@ def _neckline(bars, left_idx, right_idx):
 
 
 def detect(bars, trend=None):
-    """bars: 一段较长窗口 (30~60 根 OHLC dict)。判定倒三尊底是否在窗口末端完成。"""
+    """bars: 一段较长窗口 (30~60 根 OHLC dict)。判定头肩底是否在窗口末端完成。"""
     n = len(bars)
     if n < 12:
         return False

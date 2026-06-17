@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 SMALL_BODY_R/SHADOW_MULT/TINY_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别上吊线 (Hanging Man, 顶部看跌反转, 1 根 K 线)
 [POS]: hanging-man 的第二层判别式; 与 hammer 几何全等, 唯一区别是趋势前提 (锤子 down 看涨, 上吊 up 看跌)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

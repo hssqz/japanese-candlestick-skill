@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 NEAR_EQ/LONG_BODY_R/TINY_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别分手线形态 (Separating Lines)
 [POS]: separating-lines 的第二层判别式; 反击线(counterattack)的镜像——同开市价(持续) vs 同收市价(反转); 看涨(升市)/看跌(跌市)由 trend 折叠
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 SMALL_BODY_R/LONG_SHADOW_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别三只乌鸦(顶部反转, 3 根 K 线)
 [POS]: three-black-crows 的第二层判别式具现; 白三兵(三个白色士兵)的镜像兄弟 (乌鸦看跌, 白兵看涨)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

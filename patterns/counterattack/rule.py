@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/NEAR_EQ
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别反击线形态 (Counterattack Lines)
 [POS]: counterattack 的第二层判别式; 看涨(下降市)与看跌(上升市)同族异向, 由 trend 分流
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

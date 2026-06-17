@@ -61,4 +61,4 @@ ALL GREEN
 - 真实抽样命中数合理 (0.4%~0.8%, 量级符合持续形态预期, 抽查无假阳)。
 - 三项均达标, 但按 GATED 协议不自评 verified, 交由上层判定。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

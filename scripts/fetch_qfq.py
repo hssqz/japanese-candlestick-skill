@@ -4,7 +4,7 @@
 [INPUT]: 依赖 tushare(pro_bar) + ~/.tushare_token
 [OUTPUT]: CLI 拉取前复权日线→缓存 CSV→打印; load_qfq() 供 import 复用
 [POS]: scripts 数据底座, 第二层验证真实抽样的唯一取数口 (实现方案 §1.1 强制 qfq)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys

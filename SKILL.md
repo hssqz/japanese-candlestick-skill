@@ -9,7 +9,7 @@ description: |
   星线（启明星/黄昏星/十字星/流星/倒锤子/弃婴/十字启明星/十字黄昏星）、
   持续（上升·下降窗口/跳空缺口/上升·下降三法/分手线/跳空并列阳线）、
   十字线（标准/长腿/墓碑/蜻蜓十字/三星）、
-  长周期图形（三山顶/三尊顶·头肩顶/三川底/倒三尊底·头肩底/圆形顶/平底锅底/塔形顶·底）。
+  长周期图形（三山顶/三尊顶·头肩顶/三川底/头肩底/圆形顶/平底锅底/顶部/底部 V 形反转）。
   触发关键词：蜡烛图/K线/candlestick/OHLC、孕线/吞没/锤子/十字线/启明星/黄昏星/流星/红三兵/三只乌鸦/
   头肩顶底/窗口跳空/三法、见顶见底/趋势反转/多空方向/买卖点/止损。
 ---
@@ -124,11 +124,11 @@ description: |
 | 三山顶 Three Mountains Top | `three-mountains` | 空 | 末峰看跌蜡烛确认 |
 | 三尊顶（头肩顶）Three Buddha Top | `three-buddha-top` | 空 | 颈线下破 |
 | 三川底 Three Rivers Bottom | `three-rivers-bottom` | 多 | 上破颈线/上沿 |
-| 倒三尊底（头肩底）Inverse Three Buddha | `inverse-three-buddha` | 多 | 上破颈线 |
+| 头肩底（原书名：倒三尊底）Head-and-Shoulders Bottom | `inverse-three-buddha` | 多 | 上破颈线 |
 | 圆形顶（饺子顶）Rounding Top | `rounding-top` | 空 | 向下跳空（A股日线极罕见） |
 | 平底锅底（圆形底）Pan Bottom | `pan-bottom` | 多 | 向上跳空（A股日线极罕见） |
-| 塔形顶 Tower Top | `tower-top` | 空 | 右塔大黑实体（不依赖跳空） |
-| 塔形底 Tower Bottom | `tower-bottom` | 多 | 右塔长白实体（不依赖跳空） |
+| 顶部 V 形反转 Spike Top | `tower-top` | 空 | 右塔大黑实体（不依赖跳空） |
+| 底部 V 形反转 Spike Bottom | `tower-bottom` | 多 | 右塔长白实体（不依赖跳空） |
 
 > 长周期图形需 ≥ 40 根 K 线，识别为启发式（峰谷+圆弧曲率），信号偏晚，更适合中长线。
 
@@ -178,4 +178,4 @@ description: |
 *[INPUT]: 依赖 `references/<章>.md` 的分族详解、`patterns/<slug>/` 的 construction.md/signal.md/rule.py 验证产物、`patterns/{candle,formations,thresholds}.py` 几何原语、`patterns/patterns.index.json` 索引*
 *[OUTPUT]: 对外提供本 skill 的唯一入口与总路由：识别结论 + 买卖操作意见 + 免责声明*
 *[POS]: skill 根目录的总路由层，是 references/ 五章详解与 patterns/ 真相源的统一编排入口*
-*[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md*
+*[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md*

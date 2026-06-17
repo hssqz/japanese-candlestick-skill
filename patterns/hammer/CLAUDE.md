@@ -1,5 +1,5 @@
 # patterns/hammer/
-> L2 | 父级: ../../CLAUDE.md
+> L2 | 父级: ../../AGENTS.md
 
 锤子线 (Hammer) 形态第一+二层验证产物。源自 raw/extracts/chunk-00009-第四章.txt。
 
@@ -12,4 +12,4 @@ verify-report.md: 第二层验证报告; 合成 POS5/5 NEG12/12 + 真实抽样�
 
 法则: 主张必有引用支撑·阈值标补定义·来源 chunk 注明·非投资建议·几何引共享库零魔数
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md

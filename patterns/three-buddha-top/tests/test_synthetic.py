@@ -3,7 +3,7 @@
 [INPUT]: 依赖本目录 ../rule 的 detect; 自造 OHLC 序列, 无外部数据
 [OUTPUT]: __main__ 跑全部断言, 打印 "POS x/x NEG y/y" 与 "ALL GREEN", 全绿 exit 0
 [POS]: three-buddha-top 第二层验证的合成正反例; 序列级(造完整价格序列)而非单根
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os
 import sys

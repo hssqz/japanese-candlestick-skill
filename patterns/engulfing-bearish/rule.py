@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的常量 (NEAR_EQ 留作微调)
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别看跌吞没 (Bearish Engulfing)
 [POS]: engulfing-bearish 的第二层判别式; 看涨吞没(engulfing-bullish)的看跌镜像, 同族异向
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

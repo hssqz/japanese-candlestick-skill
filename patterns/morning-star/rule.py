@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), 依赖 ../thresholds 的 LONG_BODY_R/SMALL_BODY_R
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别启明星(底部反转, 3 根 K 线)
 [POS]: morning-star 的第二层判别式具现; evening-star 的镜像兄弟 (启明星看涨, 黄昏星看跌)
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

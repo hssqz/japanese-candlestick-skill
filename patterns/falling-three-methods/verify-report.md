@@ -110,7 +110,7 @@ EXIT=0
 - 真实抽样命中数合理: **存疑** — 0 命中, 与镜像 rising-three-methods 一致,
   且包容放宽后仍 0, 判为理想形态真实稀缺; 但 0 是极端值, 交 GATED 裁定。
 
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 
 ---
 ## 补充: loop 第 2 轮真实正例补抽 (20260616)

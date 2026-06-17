@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../rule 的 detect(); 自带合成 OHLC 正反例
 [OUTPUT]: 合成验证脚本; __main__ 打印 "POS x/x NEG y/y" + ALL GREEN/FAILED, 全绿 exit 0
 [POS]: gapping-side-by-side-white 第二层验证的合成层; 真实抽样在 verify-report.md 落盘
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

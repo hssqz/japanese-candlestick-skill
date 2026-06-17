@@ -3,7 +3,7 @@
 [INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/SMALL_BODY_R/ON_NECK_TOL
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别待入线形态 (On-Neck Line)
 [POS]: on-neck 的第二层判别式; 刺透家族最弱变体, 与 in-neck/thrusting/piercing 同族, 区别仅在白线收市的刺入深度
-[PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
+[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -17,8 +17,8 @@ from thresholds import *
 #    [a] 长阴: a.bear 且 a.body_r > LONG_BODY_R (顺延并加强下降趋势)
 #    [b] 小白: b.bull 且 b.body_r <= SMALL_BODY_R ("外形通常比较小")
 #    [b] 低开: b.o < a.l (与全家族一致, 阳线在 a 最低价下方开市)
-#    [b] 收市"贴颈": b.c ≈ a.l, 落在 a.l 的 ±ON_NECK_TOL 相对带内
-#        刺入深度梯度的最浅档 —— 收在 a 最低价附近, 远未及 a 实体 (in-neck 才"稍入实体")
+#    [b] 收市"贴颈": b.c ≈ a.l, 落在 a.l 的 ±ON_NECK_TOL 相对带内, 且不得进入 a 黑实体
+#        刺入深度梯度的最浅档 —— 收在 a 最低价附近, 不进入实体; in-neck 才"稍入实体"
 # ============================================================================
 def detect(bars, trend=None):
     if len(bars) != 2:
@@ -41,7 +41,7 @@ def detect(bars, trend=None):
     if not (b["o"] < a["l"]):
         return False
 
-    # [b] 收市"贴颈": 收在 a 最低价附近 (±ON_NECK_TOL 相对带)
-    #     这是待入线与 in-neck/piercing 的唯一分水岭 —— 刺入最浅, 收市≈a.l
+    # [b] 收市"贴颈": 收在 a 最低价附近 (±ON_NECK_TOL 相对带), 但不得进入黑实体。
+    #     a 阴线实体下沿是 a.c; 一旦 b.c > a.c, 就已经"稍稍进入实体", 应归 in-neck。
     band = a["l"] * ON_NECK_TOL
-    return abs(b["c"] - a["l"]) <= band
+    return b["c"] <= a["c"] and abs(b["c"] - a["l"]) <= band
