@@ -15,7 +15,7 @@ formations.py: 长周期图形几何原语 swing_highs()/swing_lows()/arc_curvat
   construction.md: 第一层产物, 构造描述 + extracts 原文引用 (实现方案 §4)
   signal.md: 第一层产物, 买卖操作意见(方向/类型/确认/止损失效/建议) + 原文引用 (prd §5.3)
   rule.py: 第二层产物, OHLC 判别式, import ../candle + ../thresholds
-  tests/: 合成正反例 + Tushare 真实抽样
+  tests/: 合成正反例 + Baostock 前复权真实抽样
   verify-report.md: 验证报告 (漏报/误报 + signal 保真核对)
 
 法则: 几何唯一·阈值集中·一形态一目录·状态即队列

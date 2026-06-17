@@ -141,6 +141,28 @@ def make_basin_not_convex():
     return bars
 
 
+def make_reclaimed_after_right_tower():
+    """右塔长黑一度出现, 但随后收盘重新站回右塔开盘上方 -> 反转被否决。"""
+    bars = make_tower_top()
+    right_open = bars[-1]["open"]
+    bars.append(_bar(bars[-1]["close"], right_open + 1.0))
+    bars.append(_bar(right_open + 0.8, right_open + 1.4))
+    return bars
+
+
+def make_nearly_reclaimed_after_right_tower():
+    """右塔后收盘几乎收回右塔开盘位(0.5%内) -> 空方确认不足, 反转被否决。"""
+    bars = make_tower_top()
+    right_open = bars[-1]["open"]
+    bars.append(_bar(bars[-1]["close"], right_open * 0.998))
+    return bars
+
+
+def make_tiny_local_tower():
+    """塔身相对本窗口中位实体够长, 但不足价格自身 2% -> 只是局部小波动。"""
+    return make_tower_top(lead=12, basin=4, long_body=1.5)
+
+
 # ============================================================================
 #  断言驱动
 # ============================================================================
@@ -160,6 +182,9 @@ def run():
         ("缺中段过渡(单日反包)",   make_no_basin()),
         ("下跌末端伪塔(趋势前提错)", make_v_no_curvature_downtrend()),
         ("中段不凸起(无峰顶)",     make_basin_not_convex()),
+        ("右塔后重新站回塔顶",     make_reclaimed_after_right_tower()),
+        ("右塔后几乎收回塔顶",     make_nearly_reclaimed_after_right_tower()),
+        ("低波动微型塔",           make_tiny_local_tower()),
     ]
 
     pos_hit = 0

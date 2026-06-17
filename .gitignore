@@ -2,3 +2,4 @@
 .meta/
 .cache/
 __pycache__/
+output/

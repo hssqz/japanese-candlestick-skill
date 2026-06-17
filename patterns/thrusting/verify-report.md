@@ -9,7 +9,7 @@ on-neck(收≈a.l) < in-neck(稍入实体) < **thrusting(更深, 未过中点)**
 
 - [前提] `trend == "down"` (带方向语义, 必须吃 trend)
 - [a] 长阴: `a.bear and a.body_r > LONG_BODY_R(0.60)`
-- [b] 白阳: `b.bull`
+- [b] 较长白阳: `b.bull and b.body_r > SMALL_BODY_R(0.34)` —— 排除十字/纺锤退化, 与待入线/切入线的小白分家
 - [b] 上界 (未过中点): `b.c < a.mid` —— 达/过中点即升级为刺透形态
 - [b] 下界 (刺入更深): `b.c >= a.c + THRUSTING_MIN_PEN(0.25) * a.body`
   - 下界把收市顶进 a 黑实体内部并要求显著深度, 同时排除 on-neck(贴颈) 与 in-neck(稍入)
@@ -19,13 +19,13 @@ on-neck(收≈a.l) < in-neck(稍入实体) < **thrusting(更深, 未过中点)**
 ## 合成测试结果 (test_synthetic.py 真跑)
 
 ```
-POS 5/5 NEG 13/13
+POS 5/5 NEG 14/14
 ALL GREEN
 EXIT=0
 ```
 
 - 正例 5 (含 1 个临界正例 c_eq_floor): classic / near_mid(逼近中点) / just_deep / open_inside(不低开仍成立) / c_eq_floor(下界临界) —— 全命中。
-- 负例 13: 趋势门控(up/flat)、刺透家族邻档(piercing 过中点 / on-neck 贴颈 / in-neck 稍入)、b 阴线、a 非长阴、a 阳线、收在 a 实体下沿之下、随机噪声、以及边界(a.body_r 恰=0.60 / b.c 恰=mid / b.c 略低于 floor) —— 全部 0 误报。
+- 负例 14: 趋势门控(up/flat)、刺透家族邻档(piercing 过中点 / on-neck 贴颈 / in-neck 稍入)、b 阴线、b 十字/小实体、a 非长阴、a 阳线、收在 a 实体下沿之下、随机噪声、以及边界(a.body_r 恰=0.60 / b.c 恰=mid / b.c 略低于 floor) —— 全部 0 误报。
 
 ## 真实抽样 (前复权日线, scripts/fetch_qfq.load_qfq, 滑窗 2 根)
 
@@ -46,7 +46,7 @@ b 白阳收 590.16, floor=583.08 → `floor <= 590.16 < 590.77`, 刺入深近中
 
 ## 失败归因
 
-无失败项。合成正例 100% 命中、负例(含边界) 0 误报; 真实抽样命中量级合理且抽检几何正确。
+无失败项。合成正例 100% 命中、负例(含边界与十字/小实体防误报) 0 误报; 真实抽样命中量级合理且抽检几何正确。
 潜在敏感点: `THRUSTING_MIN_PEN(0.25)` 与 in-neck 共用此界 (in-neck = (0, 0.25), thrusting = [0.25, 0.5)),
 两形态在 0.25 处互斥无重叠; 若后续调此值需同步核对 in-neck 不产生交叠。
 

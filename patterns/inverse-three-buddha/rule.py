@@ -21,7 +21,9 @@ import thresholds as T                                               # noqa: E40
 #    要件1  恰能取到 >=3 个显著 swing_low, 取相邻三谷为候选
 #    要件2  中谷(头)最低 且 显著低于两肩 (ITB_HEAD_MARGIN)
 #    要件3  两肩彼此近似等高 (near, ITB_SHOULDER_TOL)
-#    要件4  颈线突破: 窗口末端收市站上颈线(两肩间两反弹高点的较低者)
+#    要件4  前置下降: 第一肩前已有可辨跌幅, 使其成为底部反转而非顶部/横盘噪声
+#    要件5  头部必须是整窗最低谷锚点, 右肩不得显著高过左肩
+#    要件6  颈线突破: 窗口末端收市站上颈线(两肩间两反弹高点的较低者)
 #  诚实: 图形识别是启发式, 不追求蜡烛级精确; 三谷取"中谷最低的相邻三连"作候选。
 # ============================================================================
 def _closes(bars):
@@ -58,6 +60,21 @@ def _neckline(bars, left_idx, right_idx):
     return max(highs)
 
 
+def _down_into(bars, left_idx, left_price, trend):
+    """左肩之前是否已有可辨下降。显式 trend 优先, 否则测左肩前局部高点到左肩的跌幅。"""
+    if trend == "down":
+        return True
+    if trend in ("up", "flat"):
+        return False
+    closes = _closes(bars)
+    if left_idx < T.ITB_SWING_K:
+        return False
+    prior_high = max(closes[:left_idx + 1])
+    if prior_high <= 0:
+        return False
+    return (prior_high - left_price) / prior_high >= T.ITB_PRETREND_R
+
+
 def detect(bars, trend=None):
     """bars: 一段较长窗口 (30~60 根 OHLC dict)。判定头肩底是否在窗口末端完成。"""
     n = len(bars)
@@ -80,8 +97,19 @@ def detect(bars, trend=None):
     # 要件3: 两肩彼此近似等高
     if not near(left[1], right[1], tol=T.ITB_SHOULDER_TOL):
         return False
+    if right[1] > left[1] * (1 + T.ITB_RIGHT_SHOULDER_RISE_MAX):
+        return False
 
-    # 要件4: 颈线突破 — 窗口末端收市站上颈线 (两肩区间反弹高点)
+    # 要件4: 前置下降 — 头肩底是底部反转, 必须先跌入左肩
+    if not _down_into(bars, left[0], left[1], trend):
+        return False
+
+    # 要件5: 头部须是整窗最低谷锚点; 否则是更早破底后的反弹噪声
+    window_low = min(candle(b)["l"] if not isinstance(b, (int, float)) else float(b) for b in bars)
+    if head[1] > window_low * (1 + T.ITB_HEAD_GLOBAL_TOL):
+        return False
+
+    # 要件6: 颈线突破 — 窗口末端收市站上颈线 (两肩区间反弹高点)
     neck = _neckline(bars, left[0], right[0])
     if neck is None:
         return False

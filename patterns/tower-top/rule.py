@@ -21,6 +21,7 @@ import thresholds as T
 #    1) 前期上涨    : 左塔之前为可辨上涨 (顶部反转语境前提)
 #    2) 左塔长白    : 窗口左半须有一根「长白实体」(多方最后冲锋, 筑左塔)
 #    3) 右塔长黑    : 左塔之后须有一根「长黑实体」, 且靠近窗口末端 (空方夺权, 完成形态)
+#       完成后若收盘重新收回到右塔开盘附近, 则右塔被否决, 非已完成反转
 #    4) 中段过渡    : 两塔之间 >= TT_BASIN_MIN 根小实体 (放缓上涨步调, 多空胶着)
 #    5) 中间凸起    : 中段不低踞于两塔实体高之下 + 整窗收盘拱形曲率为负 (双塔凸顶轮廓)
 #  「长」= 相对全幅(body_r) 与相对窗口中位数(abs) 双判, 排除整体小幅震荡误判长塔。
@@ -53,14 +54,16 @@ def _long_white(cd, body_med):
     """长白塔身: 阳线 + 实体占全幅显著 + 实体绝对量显著高于窗口中位。"""
     return (cd["bull"]
             and cd["body_r"] >= T.TT_LONG_BODY_R
-            and cd["body"] >= body_med * T.TT_LONG_ABS_K)
+            and cd["body"] >= body_med * T.TT_LONG_ABS_K
+            and cd["body"] >= max(cd["o"], cd["c"]) * T.TT_LONG_PRICE_R)
 
 
 def _long_black(cd, body_med):
     """长黑塔身: 阴线 + 实体占全幅显著 + 实体绝对量显著高于窗口中位。"""
     return (cd["bear"]
             and cd["body_r"] >= T.TT_LONG_BODY_R
-            and cd["body"] >= body_med * T.TT_LONG_ABS_K)
+            and cd["body"] >= body_med * T.TT_LONG_ABS_K
+            and cd["body"] >= max(cd["o"], cd["c"]) * T.TT_LONG_PRICE_R)
 
 
 def detect(bars, trend=None):
@@ -131,6 +134,9 @@ def detect(bars, trend=None):
 
     # —— 要件3': 右塔确认下行 — 右塔收市须跌离中段凸顶 (空方夺权, 完成反转) ——
     if cds[right_i]["c"] >= mid_high:
+        return False
+    post = cds[right_i + 1:]
+    if post and max(c["c"] for c in post) >= cds[right_i]["o"] * (1 - T.TT_POST_RECLAIM_TOL):
         return False
 
     return True

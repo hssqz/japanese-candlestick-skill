@@ -18,8 +18,8 @@ from thresholds import *
 #    2. a: 前一根"较大的蜡烛线", 须有真实体 (非十字) → body_r >= SMALL_BODY_R
 #    3. b: 星线缩为十字线 (开≈收) → body_r < DOJI_BODY_R
 #    4. b 实体与 a 实体跳空 (无重叠), 方向随趋势:
-#         up   → 向上跳空: 十字实体整体高于 a 收盘 (顶部警告, 偏空)
-#         down → 向下跳空: 十字实体整体低于 a 收盘 (底部警告, 偏多, 俗称"雨滴")
+#         up   → 向上跳空: 十字实体整体高于 a 实体上沿 (顶部警告, 偏空)
+#         down → 向下跳空: 十字实体整体低于 a 实体下沿 (底部警告, 偏多, 俗称"雨滴")
 #  容差: "跳空"以十字实体 vs a 收盘衡量 (十字实体极小, o≈c), 不苛求影线分离 —
 #        弃婴(影线亦不接触)是其更严的子集, 由 tri-star 体系另判, 此处不强求。
 #  颜色: 十字开收同价, 实体近乎无色, 不参与判别 (construction §颜色)。
@@ -36,8 +36,8 @@ def detect(bars, trend=None):
     is_doji   = b["body_r"] < DOJI_BODY_R                   # b: 星线缩为十字 (开≈收, 颜色不限)
 
     if trend == "up":
-        gap = min(b["o"], b["c"]) > a["c"]                 # 顶部: 十字实体向上跳空于 a 收盘
+        gap = min(b["o"], b["c"]) > max(a["o"], a["c"])    # 顶部: 十字实体向上跳空于 a 实体上沿
     else:
-        gap = max(b["o"], b["c"]) < a["c"]                 # 底部: 十字实体向下跳空于 a 收盘
+        gap = max(b["o"], b["c"]) < min(a["o"], a["c"])    # 底部: 十字实体向下跳空于 a 实体下沿
 
     return big_body and is_doji and gap

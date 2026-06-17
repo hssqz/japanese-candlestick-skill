@@ -20,7 +20,10 @@ import thresholds as T
 #  底部 V 形反转 = 顶部 V 形反转的镜像。图形相, 非固定根, 非峰计数。判别落在「实体轮廓」层面:
 #    1) 前期下跌    : 窗口处于下行/低价区 (底部反转语境前提)
 #    2) 左塔长黑    : 窗口左半须有一根「长黑实体」(空方最后倾泻, 筑左塔)
-#    3) 右塔长白    : 左塔之后须有一根「长白实体」, 且靠近窗口末端 (多方夺权, 完成形态)
+#    3) 右塔强长白  : 左塔之后须有一根「强长白实体」, 且靠近窗口末端 (多方夺权, 完成形态)
+#       右塔收盘须收回左塔收盘位, 否则只是弱反弹, 非底部反转完成。
+#       右塔高点不能贴近整窗最高点, 否则更像低位起涨后的末端冲高。
+#       完成后若收盘重新跌回右塔开盘附近, 则右塔被否决, 非已完成反转
 #    4) 中段洼地    : 两塔之间 >= TB_BASIN_MIN 根小实体 (缓和看跌气氛, 多空胶着)
 #    5) 中间凹陷    : 中段最低价低于两塔实体低点 + 整窗收盘碗形曲率为正 (双塔凹底轮廓)
 #  「长」= 相对全幅(body_r) 与相对窗口中位数(abs) 双判, 排除整体小幅震荡误判长塔。
@@ -53,14 +56,21 @@ def _long_black(cd, body_med):
     """长黑塔身: 阴线 + 实体占全幅显著 + 实体绝对量显著高于窗口中位。"""
     return (cd["bear"]
             and cd["body_r"] >= T.TB_LONG_BODY_R
-            and cd["body"] >= body_med * T.TB_LONG_ABS_K)
+            and cd["body"] >= body_med * T.TB_LONG_ABS_K
+            and cd["body"] >= max(cd["o"], cd["c"]) * T.TB_LONG_PRICE_R)
 
 
 def _long_white(cd, body_med):
     """长白塔身: 阳线 + 实体占全幅显著 + 实体绝对量显著高于窗口中位。"""
     return (cd["bull"]
             and cd["body_r"] >= T.TB_LONG_BODY_R
-            and cd["body"] >= body_med * T.TB_LONG_ABS_K)
+            and cd["body"] >= body_med * T.TB_LONG_ABS_K
+            and cd["body"] >= max(cd["o"], cd["c"]) * T.TB_LONG_PRICE_R)
+
+
+def _right_tower_white(cd, body_med):
+    """右塔确认: 完成反转的一侧必须是强长白, 比泛化长塔更严格。"""
+    return _long_white(cd, body_med) and cd["body_r"] >= T.TB_RIGHT_BODY_R
 
 
 def detect(bars, trend=None):
@@ -80,10 +90,12 @@ def detect(bars, trend=None):
     for i in range(n - 1, T.TB_LEAD_MIN, -1):
         if (n - 1 - i) > n // 4:
             continue
-        if _long_white(cds[i], body_med):
+        if _right_tower_white(cds[i], body_med):
             right_i = i
             break
     if right_i is None:
+        return False
+    if cds[right_i]["h"] >= max(c["h"] for c in cds) * (1 - T.TB_RIGHT_HIGH_HEADROOM_R):
         return False
 
     # —— 左塔长黑: 仅在右塔之前「洼地跨度内」搜索 (形态须局部化, 不跨整窗) ——
@@ -98,6 +110,10 @@ def detect(bars, trend=None):
 
     # —— 要件1: 左塔之前为可辨下跌 (底部反转语境前提) ——
     if not _down_into(closes, left_i, trend):
+        return False
+
+    # —— 要件3a: 右塔须收复左塔收盘位, 否则只是洼地中的弱反弹 ——
+    if cds[right_i]["c"] <= cds[left_i]["c"] * (1 + T.TB_RIGHT_RECLAIM_R):
         return False
 
     # —— 要件4: 中段洼地 = 两塔之间 >= TB_BASIN_MIN 根小实体, 且不混入新长塔 ——
@@ -130,6 +146,9 @@ def detect(bars, trend=None):
 
     # —— 要件3': 右塔确认上行 — 右塔收市须抬离中段洼地 (多方夺权, 完成反转) ——
     if cds[right_i]["c"] <= mid_low:
+        return False
+    post = cds[right_i + 1:]
+    if post and min(c["c"] for c in post) <= cds[right_i]["o"] * (1 + T.TB_POST_HOLD_R):
         return False
 
     return True

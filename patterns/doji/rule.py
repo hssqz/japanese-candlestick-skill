@@ -34,12 +34,25 @@ def detect(bars, trend=None):
     if k["rng"] <= 0:
         return False
 
+    dragonfly_like = (
+        trend != "up"
+        and k["upper_r"] <= DOJI_VARIANT_TINY_R
+        and k["lower_r"] > LONG_SHADOW_R
+    )
+    gravestone_like = (
+        trend != "down"
+        and k["lower_r"] <= DOJI_VARIANT_TINY_R
+        and k["upper_r"] > LONG_SHADOW_R
+    )
+
     return (
         k["body_r"]  < DOJI_BODY_R                 # 1. 实体退化为横线 (开≈收)
         and k["upper_r"] >= TINY_SHADOW_R          # 2. 上影线存在 (非墓碑)
         and k["lower_r"] >= TINY_SHADOW_R          # 3. 下影线存在 (非蜻蜓)
+        and not dragonfly_like                     # 4. flat/down 的长下影十字归蜻蜓
+        and not gravestone_like                    # 5. flat/up 的长上影十字归墓碑
         and not (
             k["upper_r"] > LONG_SHADOW_R
             and k["lower_r"] > LONG_SHADOW_R
-        )                                          # 4. 双影皆长则归 long-legged-doji
+        )                                          # 6. 双影皆长则归 long-legged-doji
     )

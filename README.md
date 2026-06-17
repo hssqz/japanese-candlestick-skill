@@ -3,7 +3,7 @@
 把史蒂夫·尼森《日本蜡烛图技术》（丁圣元 译 / 湖南文艺出版社 2020 / ISBN 9787540493738）
 蒸馏成一个 Claude Code skill：**既能识别蜡烛形态，又能给出该形态对应的买卖操作意见**。
 
-共 **50 个形态**（42 固定窗口蜡烛 + 8 长周期图形），每个形态都经 OHLC 判别式 + Tushare 前复权日线**双层验证**才入库。
+共 **50 个形态**（42 固定窗口蜡烛 + 8 长周期图形），每个形态都经 OHLC 判别式 + Baostock 前复权日线**双层验证**才入库。
 
 ---
 
@@ -36,13 +36,15 @@ git clone https://github.com/hssqz/japanese-candlestick-skill.git ~/.claude/skil
 
 ## 用法
 
-装好后，把 K 线 / OHLC 数据（或形态描述、行情截图）丢给 Claude 并提问，例如：
+装好后，把 A 股代码、K 线 / OHLC 数据（或形态描述、行情截图）丢给 Claude 并提问，例如：
 
+- "看下 600519 最近 20 个交易日有没有见顶形态。"
 - "这组 K 线是不是锤子线？该怎么操作？"
 - "上升趋势顶部出现了一根十字星，意味着什么？"
 - "帮我看看最近这段日线有没有看跌孕线 / 黄昏星 / 头肩顶。"
 
-Claude 会：**判趋势 → 定位形态族 → 核验构造（可调 `patterns/<slug>/rule.py`）→ 复现原书买卖意见 → 附免责声明**。
+Claude 会：**必要时先用 Baostock 拉前复权日线（未给日期默认最近 20 个交易日）→ 判趋势 → 定位形态族 → 核验构造（可调 `patterns/<slug>/rule.py`）→ 复现原书买卖意见 → 附免责声明**。
+默认先输出文字分析；若你需要，它还能继续生成一张带形态标注的 K 线 HTML/PNG 图：形态窗口会被框选，下方用信号矩阵给出原书口径的确认、止损与动作倾向。
 端到端实战演示（含批量扫描真实日线）见 [`CASE.md`](./CASE.md)。
 
 ---
@@ -67,7 +69,7 @@ Claude 会：**判趋势 → 定位形态族 → 核验构造（可调 `patterns
 每个形态穿过两道关才入库（`status=verified`）：
 
 1. **第一层 抽取保真度**：构造描述 + 买卖意见对回原书原文，无杜撰（产物 `patterns/<slug>/construction.md` + `signal.md`，含原文引用）。
-2. **第二层 可执行识别**：构造写成 OHLC 判别式（`patterns/<slug>/rule.py`），用合成正/反例 + Tushare 前复权真实日线测命中（漏报/误报，报告见 `verify-report.md`）。
+2. **第二层 可执行识别**：构造写成 OHLC 判别式（`patterns/<slug>/rule.py`），用合成正/反例 + Baostock 前复权真实日线测命中（漏报/误报，报告见 `verify-report.md`）。
 
 买卖意见（signal）只验证「忠实于原书」，**不做盈利回测**（详见 `prd.md` §5.3）。
 
@@ -82,7 +84,9 @@ patterns/         形态规则库（真相源）：
                     candle.py 固定窗口几何 · formations.py 峰谷检测 · thresholds.py 阈值
                     patterns.index.json 50 形态索引+验证状态
                     <slug>/{construction,signal,rule,tests,verify-report}
-scripts/          fetch_qfq.py — Tushare 前复权数据底座（第二层验证用）
+scripts/          fetch_qfq.py — Baostock 前复权数据与证券简称底座（默认最近20个交易日）
+                  render_chart.py — 生成终端风格 K 线形态 HTML, 框选形态窗口并压缩成信号矩阵, 可选 --png
+                  html_to_png.py — Playwright/Chromium HTML→PNG 渲染原子
 raw/              原书 ingest 语料（chunk extracts + 双相元数据）
 CASE.md           实战：真实日线端到端命中演示
 RETRO.md          复盘：从书 → PRD → loop → skill → 实践的全程

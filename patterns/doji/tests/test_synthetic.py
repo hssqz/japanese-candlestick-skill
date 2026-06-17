@@ -48,6 +48,10 @@ NEG = [
     ("hammer shape",          [bar(10.7, 11.0, 1.0, 11.0)]),
     # 流星形: 小实体居底 + 长上影 + 无下影 (下影违反, 是流星/墓碑系)
     ("shooting-star shape",   [bar(10.0, 18.0, 9.9, 10.1)]),
+    # 蜻蜓边界: flat/down 背景下允许少量上影, 应归 dragonfly-doji
+    ("soft dragonfly",        [bar(10.0, 12.0, 2.0, 10.0)], "flat"),
+    # 墓碑边界: flat/up 背景下允许少量下影, 应归 gravestone-doji
+    ("soft gravestone",       [bar(10.0, 18.0, 9.0, 10.0)], "flat"),
     # 长度!=1 (多根输入)
     ("two bars",              [bar(10.0, 12.0, 8.0, 10.0), bar(10.0, 12.0, 8.0, 10.0)]),
 ]
@@ -74,8 +78,10 @@ def run():
         assert detect(b, trend="up"), f"POS miss: {name}"
 
     neg_fp = 0
-    for name, b in NEG:
-        if detect(b, trend="up"):
+    for item in NEG:
+        name, b = item[0], item[1]
+        tr = item[2] if len(item) > 2 else "up"
+        if detect(b, trend=tr):
             neg_fp += 1
             print(f"  NEG false-positive: {name}")
     assert neg_fp == 0, "NEG has false positives"

@@ -9,28 +9,31 @@
 单根 K 线, 几何中性 (trend 仅作北方/南方上下文, 不参与形状判别):
 
 1. `body_r < DOJI_BODY_R` (0.10) — 实体退化为横线 (开≈收)
-2. `upper_r >= TINY_SHADOW_R` (0.10) — 上影线存在 (非墓碑)
-3. `lower_r >= TINY_SHADOW_R` (0.10) — 下影线存在 (非蜻蜓)
-4. `not (upper_r > LONG_SHADOW_R and lower_r > LONG_SHADOW_R)` — 双影皆长则归入长腿十字线
-5. 退化保护: `rng > 0` (一字线不构成形态)
+2. `upper_r >= TINY_SHADOW_R` (0.10) — 上影线存在
+3. `lower_r >= TINY_SHADOW_R` (0.10) — 下影线存在
+4. 非 `dragonfly_like`: `trend != "up"` 且 `upper_r <= DOJI_VARIANT_TINY_R` 且 `lower_r > LONG_SHADOW_R`
+5. 非 `gravestone_like`: `trend != "down"` 且 `lower_r <= DOJI_VARIANT_TINY_R` 且 `upper_r > LONG_SHADOW_R`
+6. `not (upper_r > LONG_SHADOW_R and lower_r > LONG_SHADOW_R)` — 双影皆长则归入长腿十字线
+7. 退化保护: `rng > 0` (一字线不构成形态)
 
 设计取舍: 长腿/墓碑/蜻蜓是更具体的十字线变体; 标准十字线是兜底基型。
-因此同一根 K 线若满足双影皆长, 由 `long-legged-doji` 接收, 本规则拒收,
-确保单日十字线子型在输出层互斥, 避免同一事实被重复报告。
+因此同一根 K 线若满足双影皆长, 由 `long-legged-doji` 接收; 若在 flat/down 背景下呈长下影且非主导上影 <=20%,
+由 `dragonfly-doji` 接收; 若在 flat/up 背景下呈长上影且非主导下影 <=20%, 由 `gravestone-doji` 接收。
+标准十字线只接收未落入更具体子型的普通十字, 避免同一事实被重复报告。
 
 ## 合成测试 (tests/test_synthetic.py)
 
 实际运行输出:
 
 ```
-POS 5/5 NEG 14/14
+POS 5/5 NEG 16/16
 ALL GREEN
 ```
 
 - 正例 5/5 命中: 偏上影、偏下影、开收近相等、两类 tiny-body 边界内十字
-- 负例 14/14 全过 (0 误报):
-  - NEG (10): 墓碑(仅上影)、蜻蜓(仅下影)、长腿十字(双影皆长)、纺锤(实体超标)、大阳、大阴、一字线、
-    锤子形(无上影)、流星形(无下影)、多根输入
+- 负例 16/16 全过 (0 误报):
+  - NEG (12): 墓碑(仅上影)、蜻蜓(仅下影)、长腿十字(双影皆长)、纺锤(实体超标)、大阳、大阴、一字线、
+    锤子形(无上影)、流星形(无下影)、soft dragonfly、soft gravestone、多根输入
   - BOUND (4): body_r==0.10 (须严格小于, 拒)、upper_r 0.099 (无上影, 拒)、
     lower_r 0.099 (无下影, 拒)、双影同时 >0.30 (归长腿, 拒)
   - BOUND 另含 1 条正向反衬 (body_r≈0.09 且一侧影线不长 → 须 True), 验证边界可分性
@@ -64,8 +67,10 @@ ALL GREEN
 
 - 合成集无失败样本 (POS 0 漏报, NEG+BOUND 0 误报)。
 - 真实抽样无几何越界样本 (全部命中均满足三条判别式)。
-- 已解决边界: 标准十字线与长腿十字线过去会重复命中; 现以 `LONG_SHADOW_R`
-  形成互斥优先级, 双影皆长归 long-legged-doji, 标准十字不再重复报告。
+- 已解决边界: 标准十字线与长腿十字线、蜻蜓十字线、墓碑十字线过去可能重复命中; 现以
+  `LONG_SHADOW_R` + `DOJI_VARIANT_TINY_R` 形成互斥优先级, 更具体子型优先, 标准十字不再重复报告。
+- 已标真实队列回放: doji 20 条样本中当前规则 kept 16 / rejected 4, 已标错误 2 条均被拒, 已标正确 0 误杀,
+  当前 kept 规则精度为 1.0。
 
 ---
 免责声明: 仅为《日本蜡烛图技术》教学含义复现, 非投资建议, 不保证盈利, 据此交易风险自负。

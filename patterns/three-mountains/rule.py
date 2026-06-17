@@ -21,6 +21,7 @@ from thresholds import *
 #         → 窗口起点到第一峰须有可辨上涨 (TM_PRETREND_R)
 #    2. 峰数: 恰 3 个显著波峰 (三座"山") → swing_highs(k=TM_SWING_K) 恰 3 个
 #    3. 峰高关系: 三峰大致同一水平, 不严求等高 (TM_LEVEL_TOL)
+#       但三峰都必须位于窗口高价区, 避免把大顶后的 lower-high 反弹误作三山
 #    4. 峰间回撤: 三次"从高价位回落"→ 相邻峰间须有真山谷 (TM_VALLEY_DROP)
 #    5. 末峰确认: 最后一座山顶出现看跌信号 → 代理为窗口末端自第三峰回落
 #         (TM_CONFIRM_R); 诚实: 不强求具体看跌蜡烛形态, 以"实际回落"量化确认
@@ -48,6 +49,12 @@ def detect(bars, trend=None):
                 and near(p2, p3, TM_LEVEL_TOL)
                 and near(p1, p3, TM_LEVEL_TOL))
     if not level_ok:
+        return False
+
+    # ── 要件 3b: 三峰必须都在窗口高价区, 才是"同一高价位"的三次失败 ──
+    window_high = max(_series_high(bars))
+    high_floor = window_high * (1.0 - TM_HIGH_ZONE_R)
+    if min(peaks) < high_floor:
         return False
 
     # ── 要件 4: 峰间须有真回撤 (两道山谷, 各 <= 峰均值*(1-drop)) ──
@@ -85,4 +92,17 @@ def _series_low(bars):
             out.append(float(b.get("low", b.get("l", b.get("close")))))
         else:
             out.append(float(getattr(b, "low")))
+    return out
+
+
+def _series_high(bars):
+    """取 high 列 (兼容 dict / 数字 / 对象), 与 _series_low 对称。"""
+    out = []
+    for b in bars:
+        if isinstance(b, (int, float)):
+            out.append(float(b))
+        elif isinstance(b, dict):
+            out.append(float(b.get("high", b.get("h", b.get("close")))))
+        else:
+            out.append(float(getattr(b, "high")))
     return out

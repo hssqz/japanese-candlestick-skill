@@ -2,26 +2,28 @@
 name: japanese-candlestick
 description: |
   《日本蜡烛图技术》(史蒂夫·尼森 著 / 丁圣元 译) 全书 50 个蜡烛形态的「识别 + 买卖操作意见」，
-  每个形态都经 OHLC 判别式 + Tushare 前复权日线双层验证。
-  Use when 用户给出 K 线 / OHLC 数据（或行情截图、形态文字描述）并询问：这是什么蜡烛形态、
+  每个形态都经 OHLC 判别式 + Baostock 前复权日线双层验证。
+  Use when 用户给出 A股代码/名称、K 线 / OHLC 数据（或行情截图、形态文字描述）并询问：这是什么蜡烛形态、
   是否见顶/见底、趋势会不会反转、该不该买/卖、止损设在哪、信号强弱如何。覆盖五大族：
   反转（锤子/上吊/吞没/乌云盖顶/刺透/平头/捉腰带/三只乌鸦/反击线/孕线/红三兵/前方受阻/停顿/向上跳空两只乌鸦/待入·切入·插入线）、
   星线（启明星/黄昏星/十字星/流星/倒锤子/弃婴/十字启明星/十字黄昏星）、
   持续（上升·下降窗口/跳空缺口/上升·下降三法/分手线/跳空并列阳线）、
   十字线（标准/长腿/墓碑/蜻蜓十字/三星）、
   长周期图形（三山顶/三尊顶·头肩顶/三川底/头肩底/圆形顶/平底锅底/顶部/底部 V 形反转）。
-  触发关键词：蜡烛图/K线/candlestick/OHLC、孕线/吞没/锤子/十字线/启明星/黄昏星/流星/红三兵/三只乌鸦/
-  头肩顶底/窗口跳空/三法、见顶见底/趋势反转/多空方向/买卖点/止损。
+  触发关键词：股票代码/股票名称/最近20个交易日/蜡烛图/K线/candlestick/OHLC、孕线/吞没/锤子/十字线/启明星/
+  黄昏星/流星/红三兵/三只乌鸦/头肩顶底/窗口跳空/三法、见顶见底/趋势反转/多空方向/买卖点/止损。
 ---
 
 # 日本蜡烛图技术 — 形态识别与买卖意见
 
-把史蒂夫·尼森《日本蜡烛图技术》蒸馏成一个可执行 skill：**给出 K 线 → 识别命中的蜡烛形态 → 复现原书对应的买卖操作意见**。共 50 个形态（42 固定窗口蜡烛 + 8 长周期图形），全部穿过双层验证才入库。
+把史蒂夫·尼森《日本蜡烛图技术》蒸馏成一个可执行 skill：**给出 A 股代码或 K 线 → 取前复权日线 / 识别命中的蜡烛形态 → 复现原书对应的买卖操作意见**。共 50 个形态（42 固定窗口蜡烛 + 8 长周期图形），全部穿过双层验证才入库。
 
 > **真相源（路径均相对本 skill 根目录）**
 > - `patterns/<slug>/` — 每个形态一目录：`construction.md`（构造+原文引用）/ `signal.md`（买卖意见+原文引用）/ `rule.py`（OHLC 判别式 `detect(bars, trend)`）/ `tests/`（合成正反例+真实抽样）/ `verify-report.md`（验证报告）。
 > - `references/<章>.md` — 五个分章详解，列出每族全部形态的几何判别要点 + 买卖意见表，是本文的展开。
 > - `patterns/candle.py`（单根几何）/ `patterns/formations.py`（峰谷检测）/ `patterns/thresholds.py`（阈值集中）/ `patterns/patterns.index.json`（50 形态索引+验证状态）。
+> - `scripts/fetch_qfq.py` — Baostock 前复权日线与证券简称入口；用户说"最近"且未给日期时，默认取最近 20 个交易日。
+> - `scripts/render_chart.py` / `scripts/html_to_png.py` — 可选可视化链路：生成终端风格 K 线形态 HTML，框选命中窗口并在下方用信号矩阵压缩投资意见，必要时转 PNG。
 
 ---
 
@@ -36,6 +38,12 @@ description: |
 
 ---
 
+## 输入模式
+
+1. **用户给 A 股代码/名称, 未给 OHLC**：先用 `scripts/fetch_qfq.py` 拉 Baostock 前复权日线 (`adjustflag=2`)；若用户只说"最近"，默认最近 **20 个交易日**。示例：`python3 scripts/fetch_qfq.py 600519.SH`。
+2. **用户给明确区间**：按用户区间拉前复权日线；若区间不足以判断长周期图形（通常需 ≥40 根），只报告固定窗口形态并说明窗口不足。
+3. **用户直接给 OHLC / 截图 / 文字描述**：跳过取数，直接进入形态识别；截图无法稳定读数时，要求用户补股票代码或 OHLC。
+
 ## 工作流程
 
 给定一段 OHLC（建议 ≥ 数根；长周期图形需 ≥ 40 根）：
@@ -45,7 +53,18 @@ description: |
 3. **核验构造**：逐条比对该族详解里的「几何判别要点」；需要精确判别时，直接调用 `patterns/<slug>/rule.py` 的 `detect(bars, trend)`（它 import `../candle`/`../formations` 与 `../thresholds`，阈值已集中管理）。
 4. **取买卖意见**：命中后，从该族详解的买卖意见表（源自 `patterns/<slug>/signal.md`）取「方向/信号类型/确认条件/止损失效位/建议操作」。
 5. **按统一格式输出**（见下），附免责声明。
-6. **跑真实数据**（可选）：批量扫描 A 股日线见 `scripts/fetch_qfq.py`（Tushare 前复权底座）+ `CASE.md`（端到端命中演示）。
+6. **跑真实数据**（默认可主动执行）：A 股前复权日线与证券简称见 `scripts/fetch_qfq.py`（Baostock 底座, 默认最近 20 个交易日）+ `CASE.md`（端到端命中演示）。
+
+## 可视化输出
+
+- 默认行为：**先给文字分析**，包括识别结论、买卖操作意见、确认条件、止损失效位与免责声明。
+- 若用户明确要求"出图/生成图/HTML/PNG/K线图/可视化"，再运行 `scripts/render_chart.py <code> --png` 生成 HTML + PNG。
+- 若用户未明确要求出图，文字分析结尾必须补一句：**"我也可以继续生成一张带形态标注的 K 线 HTML/PNG 图，要不要？"**
+- HTML/PNG 必须对齐 `上证形态.html` 的信息结构：K 线区域用矩形框选每个命中形态的完整窗口；下方用信号矩阵呈现 `patterns/<slug>/signal.md` 的类型、强度、确认状态、止损失效位与动作倾向，避免铺长文；本期研判用方向分布条 + 研判/样本/命中/近期指标块 + 近 10 日形态带表达。
+- HTML/PNG 标题层级：大标题优先展示股票中文名称，股票代码只作为小字辅助信息；无法查询名称时才退回代码。
+- HTML/PNG 的可见 UI 一律使用中文；英文只允许作为股票代码、数据源专名、文件格式或命令参数等不可避免的技术标识。
+- PNG 没有 hover 能力，所有关键信息必须直接可见；HTML 的 `title`/hover 只能作为补充，不得承载唯一解释。
+- HTML/PNG 只作为辅助证据，不替代文字分析；图中形态命中仍来自 `patterns/<slug>/rule.py`，不得手工画信号。
 
 ---
 
@@ -158,6 +177,7 @@ description: |
 
 - 同时命中多个形态：逐一输出，并说明叠加效应（同向增强 / 反向需谨慎）。
 - 未命中：说明最接近哪个形态、未满足哪条核心判据（实体过大/单向影线/无趋势前提/缺跳空确认/窗口不足等）。
+- 未明确要求出图时：在免责声明后追加一句可视化能力提示，询问是否生成 HTML/PNG 图。
 
 ---
 
@@ -175,7 +195,7 @@ description: |
 
 ---
 
-*[INPUT]: 依赖 `references/<章>.md` 的分族详解、`patterns/<slug>/` 的 construction.md/signal.md/rule.py 验证产物、`patterns/{candle,formations,thresholds}.py` 几何原语、`patterns/patterns.index.json` 索引*
-*[OUTPUT]: 对外提供本 skill 的唯一入口与总路由：识别结论 + 买卖操作意见 + 免责声明*
-*[POS]: skill 根目录的总路由层，是 references/ 五章详解与 patterns/ 真相源的统一编排入口*
+*[INPUT]: 依赖 `scripts/fetch_qfq.py` 的 Baostock 前复权日线与证券简称、`scripts/render_chart.py`/`html_to_png.py` 的可选出图链路、`references/<章>.md` 的分族详解、`patterns/<slug>/` 的 construction.md/signal.md/rule.py 验证产物、`patterns/{candle,formations,thresholds}.py` 几何原语、`patterns/patterns.index.json` 索引*
+*[OUTPUT]: 对外提供本 skill 的唯一入口与总路由：主动取数/识别结论 + 买卖操作意见 + 免责声明 + 可选 HTML/PNG 可视化*
+*[POS]: skill 根目录的总路由层，是 Baostock 数据入口、可视化工具、references/ 五章详解与 patterns/ 真相源的统一编排入口*
 *[PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md*

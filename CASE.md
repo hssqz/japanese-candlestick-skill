@@ -1,14 +1,19 @@
 # CASE：怎么用这套蜡烛形态 skill（真实日线实战）
 
 > 配套 [`README.md`](./README.md)。本文用**真实 A 股前复权日线的真实命中**演示端到端用法——
-> 从"喂一段 K 线"到"识别结论 + 买卖意见 + 免责"。所有 OHLC 与日期均为 Tushare 实拉，非杜撰。
+> 从"给 A 股代码或喂一段 K 线"到"识别结论 + 买卖意见 + 免责"。所有 OHLC 与日期均为 Baostock 前复权日线，非杜撰。
 
 ---
 
 ## 0. 三种用法
 
 **用法①：对话直接问（最常用）**
-装好 skill 后，把一段 K 线丢给 Claude：
+装好 skill 后，把 A 股代码或一段 K 线丢给 Claude：
+> "看下 600519 最近有没有见顶形态。"
+
+未给日期时，skill 默认用 `scripts/fetch_qfq.py` 拉取 Baostock 最近 **20 个交易日**前复权日线。
+
+也可以直接喂 OHLC：
 > "这几天的日线：12-11 收 15.6、12-14 收 15.5、12-15 开 15.51 高 15.55 低 14.98 收 15.46，之前一直在跌——这是什么形态？能买吗？"
 
 Claude 自动识别这是反转形态场景 → 加载 `japanese-candlestick` skill → 命中**锤子线** → 输出识别结论 + 买卖意见 + 免责（见 Case A）。
@@ -20,6 +25,7 @@ Claude 自动识别这是反转形态场景 → 加载 `japanese-candlestick` sk
 直接用底层规则库扫整只股票的历史（见 §4），适合做形态筛选/复盘。
 
 > 输出永远是三段：**① 识别结论（命中什么、为什么）② 买卖意见（方向/确认/止损，源自原书）③ 免责声明**。
+> 若用户需要可视化，再追加生成一张带形态标注的 HTML/PNG K 线图；形态窗口会被框选，下方用信号矩阵压缩投资意见；默认先给文字分析，不抢先落文件。
 
 ---
 
@@ -119,14 +125,15 @@ Claude 自动识别这是反转形态场景 → 加载 `japanese-candlestick` sk
 ```python
 import sys, importlib.util
 sys.path.insert(0, "patterns"); sys.path.insert(0, "scripts")
-from fetch_qfq import load_qfq          # Tushare 前复权数据底座
+from fetch_qfq import load_qfq          # Baostock 前复权数据底座
 from candle import trend_before
 
 def load_rule(slug):
     s = importlib.util.spec_from_file_location(slug, f"patterns/{slug}/rule.py")
     m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m.detect
 
-df = load_qfq("000001.SZ")              # 前复权日线(本地缓存)
+df = load_qfq("000001.SZ")              # 默认最近20个交易日(本地缓存)
+df_full = load_qfq("000001.SZ", "20200101", "20241231")  # 明确区间则返回全区间
 closes = list(df["close"]); bars = df.to_dict("records")
 detect = load_rule("hammer"); W = 1    # 锤子=1根; 吞没=2; 启明星=3; 三法=5; formation 用长窗口
 
@@ -141,9 +148,20 @@ for i in range(W-1, len(df)):
 - **趋势必传**：带方向语义的形态必须传 `trend`（锤子需 down、上吊需 up，几何相同靠趋势区分）。
 - 每个形态的可执行规则在 `patterns/<slug>/rule.py`，构造说明在 `construction.md`，买卖意见在 `signal.md`，验证证据在 `verify-report.md`。
 
+## 4.1 可视化出图（可选）
+
+文字分析完成后，如果需要图，可以生成 HTML 或 PNG：
+
+```bash
+python3 scripts/render_chart.py 600519.SH --bars 60
+python3 scripts/render_chart.py 600519.SH --bars 60 --png
+```
+
+产物落在 `output/candlestick/`，HTML 可直接打开；PNG 由 Playwright/Chromium 截取 HTML 的 `body` 生成。图中每个命中形态都会用矩形框选其 K 线窗口，下方信号矩阵来自 `patterns/<slug>/signal.md`，压缩为方向、强度、确认、依据、失效位与动作倾向；本期研判用方向分布条、指标块与近 10 日形态带表达；PNG 不依赖 hover，信号仍来自 `patterns/<slug>/rule.py`，不是手工画信号。
+
 ## 5. 用之前必读（边界与纪律）
 
-1. **必须前复权**：识别一律用 `pro_bar(adj='qfq')`。裸用未复权数据，除权跳空会把"窗口/跳空"形态全污染成误报。
+1. **必须前复权**：识别一律用 Baostock `adjustflag=2`。裸用未复权数据，除权跳空会把"窗口/跳空"形态全污染成误报。
 2. **单形态 ≠ 交易依据**：尼森原书反复强调形态需**趋势确认 + 后续 K 线确认**。skill 的 signal 都写了"确认条件/失效位"，照做。
 3. **formation 类是启发式**：三山/头肩/圆形/塔形是长周期主观图形，识别精度不及固定窗口蜡烛；`rounding-top`/`pan-bottom` 因原书的跳空确认要求，在 A 股前复权日线**真实近 0 命中**（已在 verify-report 如实标注）。
 4. **已知缺口**：`high-wave`(高浪线) 因抽取语料无"高浪"标 wontfix；原书第二部分(蜡烛图+西方技术)与未抽取章节(ch9/10/12/13/15/16)不在覆盖范围。

@@ -101,6 +101,33 @@ def main():
         seq += ramp(106, 100, 5) + ramp(100, 108, 6) + ramp(108, 90, 7) + ramp(90, 120, 7) + ramp(120, 118, 6) + ramp(118, 130, 6)
         return _to_bars(seq)
     neg.append(("lopsided-shoulders", lopsided()))
+    # N8 三谷与颈线突破齐备, 但左肩前没有可辨下跌 -> 非底部反转
+    def no_pretrend():
+        def ramp(a, b, s):
+            return [a + (b - a) * i / s for i in range(1, s + 1)]
+        seq = [101]
+        seq += ramp(101, 100, 5) + ramp(100, 108, 6) + ramp(108, 92, 7) + ramp(92, 107, 7) + ramp(107, 100, 6) + ramp(100, 110, 6)
+        return _to_bars(seq)
+    neg.append(("no-pretrend", no_pretrend()))
+    # N9 形似三谷, 但窗口更早已有更低点 -> 候选头不是底部锚点
+    def lower_low_before_left():
+        def ramp(a, b, s):
+            return [a + (b - a) * i / s for i in range(1, s + 1)]
+        seq = [90]
+        seq += ramp(90, 84, 5) + ramp(84, 110, 7)
+        seq += ramp(110, 100, 6) + ramp(100, 112, 6) + ramp(112, 94, 7)
+        seq += ramp(94, 111, 7) + ramp(111, 101, 6) + ramp(101, 116, 6)
+        return _to_bars(seq)
+    neg.append(("lower-low-before-left", lower_low_before_left()))
+    # N10 右肩明显高过左肩, 是单边上行中的回调集合, 不是头肩底
+    def rising_right_shoulder():
+        def ramp(a, b, s):
+            return [a + (b - a) * i / s for i in range(1, s + 1)]
+        seq = [112]
+        seq += ramp(112, 100, 6) + ramp(100, 116, 6) + ramp(116, 92, 7)
+        seq += ramp(92, 118, 7) + ramp(118, 106, 6) + ramp(106, 122, 6)
+        return _to_bars(seq)
+    neg.append(("rising-right-shoulder", rising_right_shoulder()))
 
     # ===== 评测 =====
     pos_hit = 0

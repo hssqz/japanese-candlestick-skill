@@ -36,8 +36,8 @@ NEG = [
     ("shooting-star shape",  [bar(10.1, 18.0, 10.0, 10.2)]),
     # 长上影 (upper_r 超 TINY_SHADOW_R): rng=10, upper=3
     ("long upper shadow",    [bar(10.5, 13.0, 3.0, 10.0)]),
-    # 下影不足 2 倍实体: body=2, lower=1
-    ("short lower shadow",   [bar(10.0, 11.0, 9.0, 12.0)]),
+    # 下影不足 2 倍实体: body=2, lower=3.9 (<4), 且 OHLC 合法
+    ("short lower shadow",   [bar(10.0, 12.0, 6.1, 12.0)]),
     # 十字线 (doji): 几乎无实体, 上下影对称 (非锤子)
     ("symmetric doji",       [bar(10.0, 12.0, 8.0, 10.0)]),
     # 一字线退化 (无振幅)

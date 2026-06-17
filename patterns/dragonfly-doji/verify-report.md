@@ -1,29 +1,31 @@
 # 蜻蜓十字线 (Dragonfly Doji) — 第二层验证报告
 
 > 状态: GATED (待人工复核, 不自评 verified)
-> 判别式: `body_r < DOJI_BODY_R 且 upper_r < TINY_SHADOW_R 且 lower_r > LONG_SHADOW_R` + 趋势前提 `trend != 'down' → 拒`
-> 阈值: DOJI_BODY_R=0.10, TINY_SHADOW_R=0.10, LONG_SHADOW_R=0.30 (全取自 thresholds.py, 无硬编码魔数)
+> 判别式: `body_r < DOJI_BODY_R 且 upper_r <= DOJI_VARIANT_TINY_R 且 lower_r > LONG_SHADOW_R` + 趋势前提 `trend == 'up' → 拒`
+> 阈值: DOJI_BODY_R=0.10, DOJI_VARIANT_TINY_R=0.20, LONG_SHADOW_R=0.30 (全取自 thresholds.py, 无硬编码魔数)
 
 ## 1. 形态本质
 
 蜻蜓十字线 = 锤子线 (长下影 + 小实体) 把小实体收缩为零的极致版, 也是墓碑十字线 (仅上影) 的上下镜像。
-开≈收≈最高 → 实体退化为贴顶横线, 仅余超长下影: 当日大幅下探终被多方全数收复。
-看涨意义只在下跌行情/底部之后成立 (construction.md 趋势前提), 故 `trend == 'down'` 是硬性前提。
+开≈收≈最高 → 实体退化为贴顶横线, 主导形态是超长下影: 当日大幅下探终被多方全数收复。
+真实日线常带少量非主导上影, 因此 `upper_r <= 0.20` 仍归蜻蜓, 标准十字线让位。
+看涨意义在下跌行情/底部之后最强; flat 只作弱信号归类, 明确上涨背景 `trend == 'up'` 拒绝。
 
 ## 2. 合成测试 (test_synthetic.py 真实输出)
 
 ```
-POS 5/5 NEG 13/13 (rand+similar 9/9, border 4/4)
+POS 6/6 NEG 13/13 (rand+similar 9/9, border 4/4)
 ALL GREEN
 EXIT=0
 ```
 
-- 正例命中率: 5/5 = 100% (perfect / tiny-body / bear-dragon / lower-70 / high-price 量级无关性)
+- 正例命中率: 6/6 = 100% (perfect / tiny-body / bear-dragon / lower-70 / high-price 量级无关性 / flat-soft-upper)
 - 负例误报率: 13/13 = 0% 全部正确拒绝
   - 相似形态: gravestone(镜像,无下影) / std-doji(双影对称) / hammer(实体偏大非doji) / long-legged(双长影) / big-bear / dragon-but-up(几何像但趋势 up)
   - 退化与随机: flat-line(rng=0) / random-1 / random-2
   - 边界例: body-eq-doji(body_r==0.10 非 <) / upper-eq-tiny(upper_r==0.10 非 <) / lower-eq-long / lower-short
 - trend=None 放行几何正例: 通过 (合成集只校验几何, 趋势由调用方保证)
+- `upper-over-soft` 边界拒绝: 非主导上影超过 20% 后, 不再归蜻蜓。
 
 ## 3. 真实抽样 (前复权日线, load_qfq 已是 qfq —— 实现方案 §1.1 铁律)
 
@@ -54,11 +56,13 @@ EXIT=0
 
 ## 5. 失败样本 / 漏报误报归因
 
-- 合成集: 无漏报 (POS 5/5)、无误报 (NEG 13/13)。
+- 合成集: 无漏报 (POS 6/6)、无误报 (NEG 13/13)。
 - 真实抽样: 未发现明显误报 (5 个命中肉眼皆为典型蜻蜓十字)。
-- 已知边界张力 (非缺陷): 归一三比值恒和为 1, 蜻蜓约束 (body_r<.10 且 upper_r<.10) 已强制 lower_r>.80, 故 `LONG_SHADOW_R=0.30` 的下影下限在蜻蜓语境下是天然满足的冗余护栏, 真正起切割作用的是 body_r 与 upper_r 两道闸。这与墓碑十字线对称, 是设计一致性而非 bug。
+- 已知边界张力 (非缺陷): 归一三比值恒和为 1, 蜻蜓约束 (body_r<.10 且 upper_r<=.20) 已强制 lower_r>.70,
+  故 `LONG_SHADOW_R=0.30` 的下影下限在蜻蜓语境下是防御护栏, 真正起切割作用的是 body_r 与 upper_r 两道闸。
+  这与墓碑十字线对称, 是设计一致性而非 bug。
 
 ## 6. 判定 (GATED)
 
-合成正例 100% 命中、负例 0 误报、真实抽样命中数合理 (0 / 5, 量级符合稀有看涨变体预期)。
+合成正例 100% 命中、负例 0 误报、真实抽样命中数合理 (旧抽样 0 / 5, 量级符合稀有看涨变体预期)。
 建议 `l2_pass = true`, 但 **不自评 verified**, 留待人工复核闸门放行。

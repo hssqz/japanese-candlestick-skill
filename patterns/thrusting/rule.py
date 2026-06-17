@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-[INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/THRUSTING_MIN_PEN
+[INPUT]: 依赖 ../candle 的 candle()/trend_before(), ../thresholds 的 LONG_BODY_R/SMALL_BODY_R/THRUSTING_MIN_PEN
 [OUTPUT]: 对外提供 detect(bars, trend=None) -> bool, 识别插入线形态 (Thrusting Line)
 [POS]: thrusting 的第二层判别式; 刺透家族第三档 (on-neck < in-neck < thrusting < piercing), 区别仅在白线收市刺入 a 黑实体的深度
 [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
@@ -16,7 +16,8 @@ from thresholds import *
 #    深度阶梯: on-neck(收≈a.l) < in-neck(稍入实体) < thrusting(更深) < piercing(过中点)
 #    [前提] 下降趋势之后 (带方向语义, 必须吃 trend)
 #    [a] 长阴: a.bear 且 a.body_r > LONG_BODY_R (顺延并加强下降趋势, 与全家族一致)
-#    [b] 较长白阳: b.bull (白色实体, "比待入线/切入线更长" — 长度由刺入深度间接承担)
+#    [b] 较长白阳: b.bull 且 b.body_r > SMALL_BODY_R
+#        与 on-neck/in-neck 的"小白"分家, 防止十字/纺锤误报为插入线
 #    [b] 收市落在窗口 (a.c, a.mid):
 #        下界 a.c            → 收顶进 a 黑实体内部 (排除 on-neck 贴颈)
 #        上界 a.mid (非达到)  → 守住"未过中点"红线 (排除 piercing)
@@ -36,8 +37,8 @@ def detect(bars, trend=None):
     if not (a["bear"] and a["body_r"] > LONG_BODY_R):
         return False
 
-    # [b] 第二根: 白色阳线
-    if not b["bull"]:
+    # [b] 第二根: 较长白阳, 不能退化成十字/小实体
+    if not (b["bull"] and b["body_r"] > SMALL_BODY_R):
         return False
 
     # [b] 收市须未达 a 实体中点 (上界): >= 中点即升级为刺透形态

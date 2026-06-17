@@ -141,6 +141,66 @@ def make_basin_not_concave():
     return bars
 
 
+def make_failed_after_right_tower():
+    """右塔长白一度出现, 但随后收盘重新跌回右塔开盘下方 -> 反转被否决。"""
+    bars = make_tower_bottom()
+    right_open = bars[-1]["open"]
+    bars.append(_bar(bars[-1]["close"], right_open - 1.0))
+    bars.append(_bar(right_open - 0.8, right_open - 1.4))
+    return bars
+
+
+def make_barely_holds_right_tower():
+    """右塔后一度几乎跌回右塔开盘, 虽未破位但确认缓冲不足 -> 反转失败。"""
+    bars = make_tower_bottom()
+    right_open = bars[-1]["open"]
+    bars.append(_bar(bars[-1]["close"], right_open * 1.0005))
+    return bars
+
+
+def make_weak_right_tower():
+    """右侧虽为白线, 但影线过长、实体力度不足 -> 不足以确认底部 V 形反转。"""
+    bars = make_tower_bottom()
+    right = bars[-1]
+    bars[-1] = _bar(right["open"], right["close"], pad=0.35)
+    return bars
+
+
+def make_right_not_reclaim_left():
+    """右塔足够长, 但仍未收回左塔收盘位 -> 只是低位反弹, 非完成反转。"""
+    bars = []
+    px = 100.0
+    for _ in range(12):
+        o = px; c = px - 1.2; bars.append(_bar(o, c)); px = c
+    o = px; c = px - 8.0; bars.append(_bar(o, c))
+    basin = c - 8.0
+    for _ in range(4):
+        bars.append(_small_bar(basin))
+    bars.append(_bar(basin - 0.2, c - 0.6))
+    return bars
+
+
+def make_right_tower_window_high():
+    """窗口先从低位爬升, 末端右塔贴近整窗高点 -> 低位起涨后的冲高, 非底部刚完成。"""
+    bars = []
+    px = 70.0
+    for _ in range(12):
+        o = px; c = px + 0.6; bars.append(_bar(o, c)); px = c
+    for _ in range(8):
+        o = px; c = px - 0.8; bars.append(_bar(o, c)); px = c
+    o = px; c = px - 5.0; bars.append(_bar(o, c))
+    basin = c - 0.4
+    for _ in range(4):
+        bars.append(_small_bar(basin))
+    bars.append(_bar(basin - 0.2, basin + 11.0))
+    return bars
+
+
+def make_tiny_local_tower():
+    """塔身相对本窗口中位实体够长, 但不足价格自身 2% -> 只是局部小波动。"""
+    return make_tower_bottom(lead=12, basin=4, long_body=1.5)
+
+
 # ============================================================================
 #  断言驱动
 # ============================================================================
@@ -160,6 +220,12 @@ def run():
         ("缺中段洼地(单日反包)",   make_no_basin()),
         ("上涨末端伪塔(趋势前提错)", make_v_no_curvature_uptrend()),
         ("中段不凹陷(无洼地)",     make_basin_not_concave()),
+        ("右塔后重新跌回塔底",     make_failed_after_right_tower()),
+        ("右塔后几乎跌回塔底",     make_barely_holds_right_tower()),
+        ("右塔实体力度不足",       make_weak_right_tower()),
+        ("右塔未收复左塔收盘",     make_right_not_reclaim_left()),
+        ("右塔贴近整窗最高位",     make_right_tower_window_high()),
+        ("低波动微型塔",           make_tiny_local_tower()),
     ]
 
     pos_hit = 0
