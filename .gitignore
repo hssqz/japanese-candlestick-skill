@@ -3,3 +3,11 @@
 .cache/
 __pycache__/
 output/
+AGENTS.md
+CLAUDE.md
+**/AGENTS.md
+**/CLAUDE.md
+prd.md
+实现方案.md
+loop设计方案.md
+RETRO.md
