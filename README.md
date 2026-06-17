@@ -14,10 +14,15 @@
 ### 方式一：一键安装（推荐）
 
 ```bash
-npx skillmage install hssqz/japanese-candlestick-skill
+npx skills add hssqz/japanese-candlestick-skill
 ```
 
-整个仓库会被拉取到 `~/.claude/skills/japanese-candlestick/`，`SKILL.md` 在根目录即被识别。
+会把整个仓库拉下来，装成名为 `japanese-candlestick` 的 skill（`SKILL.md` 在根目录即被识别）。
+scope 自动判断：在某个项目目录里则装到该项目，否则装到全局。想强制全局装给 Claude Code，加 `-g`：
+
+```bash
+npx skills add hssqz/japanese-candlestick-skill -g
+```
 
 ### 方式二：手动安装（git clone）
 
@@ -25,7 +30,7 @@ npx skillmage install hssqz/japanese-candlestick-skill
 git clone https://github.com/hssqz/japanese-candlestick-skill.git ~/.claude/skills/japanese-candlestick
 ```
 
-卸载：`rm -rf ~/.claude/skills/japanese-candlestick`
+卸载：`npx skills remove japanese-candlestick`（或手动 `rm -rf ~/.claude/skills/japanese-candlestick`）
 
 ---
 

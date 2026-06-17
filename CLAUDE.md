@@ -1,7 +1,7 @@
 # japanese-candlestick - 《日本蜡烛图技术》蜡烛形态识别 Claude Code Skill
 
 单一 skill：给 K 线 → 识别蜡烛形态 → 复现原书买卖操作意见。50 形态 (42 固定窗口蜡烛 + 8 长周期图形)，每个经 OHLC 判别式 + Tushare 前复权日线双层验证。
-仓库 = skill 本体：`npx skillmage install hssqz/japanese-candlestick-skill` 整仓拉到 `~/.claude/skills/japanese-candlestick/`，根目录 `SKILL.md` 即入口。
+仓库 = skill 本体：`npx skills add hssqz/japanese-candlestick-skill`（全局加 `-g`）整仓拉到 `~/.claude/skills/japanese-candlestick/`，根目录 `SKILL.md` 即入口。
 原书: 史蒂夫·尼森 著 / 丁圣元 译 / 湖南文艺出版社 2020 / ISBN 9787540493738
 
 <directory>
