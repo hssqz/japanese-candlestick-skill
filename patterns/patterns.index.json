@@ -1,0 +1,840 @@
+{
+  "hammer": {
+    "cn": "锤子线",
+    "en": "Hammer",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 0,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "hanging-man": {
+    "cn": "上吊线",
+    "en": "Hanging Man",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 1,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "engulfing-bullish": {
+    "cn": "看涨吞没",
+    "en": "Bullish Engulfing",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 2,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "engulfing-bearish": {
+    "cn": "看跌吞没",
+    "en": "Bearish Engulfing",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 3,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "dark-cloud-cover": {
+    "cn": "乌云盖顶",
+    "en": "Dark Cloud Cover",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 4,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "piercing": {
+    "cn": "刺透形态",
+    "en": "Piercing Pattern",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 5,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "morning-star": {
+    "cn": "启明星",
+    "en": "Morning Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 6,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "evening-star": {
+    "cn": "黄昏星",
+    "en": "Evening Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 7,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "doji-star": {
+    "cn": "十字星",
+    "en": "Doji Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 8,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "shooting-star": {
+    "cn": "流星",
+    "en": "Shooting Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 9,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "inverted-hammer": {
+    "cn": "倒锤子线",
+    "en": "Inverted Hammer",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 10,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "tweezers-top": {
+    "cn": "平头顶",
+    "en": "Tweezers Top",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 11,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "tweezers-bottom": {
+    "cn": "平头底",
+    "en": "Tweezers Bottom",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 12,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "belt-hold-bullish": {
+    "cn": "看涨捉腰带",
+    "en": "Bullish Belt-hold",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 13,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "belt-hold-bearish": {
+    "cn": "看跌捉腰带",
+    "en": "Bearish Belt-hold",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 14,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "three-black-crows": {
+    "cn": "三只乌鸦",
+    "en": "Three Black Crows",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 15,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "high-wave": {
+    "cn": "高浪线",
+    "en": "High-wave",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 16,
+    "status": "wontfix",
+    "signal_status": "failed",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": null,
+      "neg_fpr": null
+    },
+    "updated": "20260616",
+    "note": "v1剔除: '高浪'一词在全部extracts中不存在(抽取缺料); 相关'纺锤线'在chunk-09/03有, 留待v2补 spinning-top"
+  },
+  "counterattack": {
+    "cn": "反击线",
+    "en": "Counterattack Lines",
+    "chunk": "chunk-00011-第六章.txt + chunk-00012-第二部分看到的如果市场先创新高之后却不能守住可能带有看.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 17,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "rising-window": {
+    "cn": "上升窗口",
+    "en": "Rising Window",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 18,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "falling-window": {
+    "cn": "下降窗口",
+    "en": "Falling Window",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 19,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "rising-three-methods": {
+    "cn": "上升三法",
+    "en": "Rising Three Methods",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 20,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits": 4
+    },
+    "updated": "20260616",
+    "note": "loop第2轮: 放宽三法规则(THREE_METHODS_LONG_R=0.50/TOL=0.15, 删e.o-d.c)后重验; 合成全绿+真实命中"
+  },
+  "falling-three-methods": {
+    "cn": "下降三法",
+    "en": "Falling Three Methods",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 21,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits": 1
+    },
+    "updated": "20260616",
+    "note": "loop第2轮: 放宽三法规则(THREE_METHODS_LONG_R=0.50/TOL=0.15, 删e.o-d.c)后重验; 合成全绿+真实命中"
+  },
+  "separating-lines": {
+    "cn": "分手线",
+    "en": "Separating Lines",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 22,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "doji": {
+    "cn": "标准十字线",
+    "en": "Doji",
+    "chunk": "chunk-00014-第八章.txt",
+    "chapter": "第八章 神奇的十字线",
+    "chapter_ord": 8,
+    "intra_ord": 23,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "long-legged-doji": {
+    "cn": "长腿十字",
+    "en": "Long-legged Doji",
+    "chunk": "chunk-00014-第八章.txt",
+    "chapter": "第八章 神奇的十字线",
+    "chapter_ord": 8,
+    "intra_ord": 24,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "gravestone-doji": {
+    "cn": "墓碑十字",
+    "en": "Gravestone Doji",
+    "chunk": "chunk-00014-第八章.txt",
+    "chapter": "第八章 神奇的十字线",
+    "chapter_ord": 8,
+    "intra_ord": 25,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "dragonfly-doji": {
+    "cn": "蜻蜓十字",
+    "en": "Dragonfly Doji",
+    "chunk": "chunk-00014-第八章.txt",
+    "chapter": "第八章 神奇的十字线",
+    "chapter_ord": 8,
+    "intra_ord": 26,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "tri-star": {
+    "cn": "三星",
+    "en": "Tri-star",
+    "chunk": "chunk-00014-第八章.txt",
+    "chapter": "第八章 神奇的十字线",
+    "chapter_ord": 8,
+    "intra_ord": 27,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1,
+      "neg_fpr": 0
+    },
+    "updated": "20260616"
+  },
+  "harami-bullish": {
+    "cn": "看涨孕线",
+    "en": "Bullish Harami",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 100,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "harami-bearish": {
+    "cn": "看跌孕线",
+    "en": "Bearish Harami",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 101,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "harami-cross": {
+    "cn": "十字孕线",
+    "en": "Harami Cross",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 102,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "three-white-soldiers": {
+    "cn": "红三兵",
+    "en": "Three White Soldiers",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 103,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "advance-block": {
+    "cn": "前方受阻",
+    "en": "Advance Block",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 104,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "stalling-pattern": {
+    "cn": "停顿形态",
+    "en": "Stalling Pattern",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 105,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "upside-gap-two-crows": {
+    "cn": "向上跳空两只乌鸦",
+    "en": "Upside-Gap Two Crows",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 106,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616",
+    "note": "rule.py修正: 仅对b施加body_r<=0.50约束, c只检bear(c吞没b的几何约束导致对c施加body_r上限属矛盾约束); POS 5/5 NEG 12/12 ALL GREEN; 真实命中0符合原书'极罕见'描述"
+  },
+  "on-neck": {
+    "cn": "待入线",
+    "en": "On-Neck Line",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 107,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "in-neck": {
+    "cn": "切入线",
+    "en": "In-Neck Line",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 108,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "thrusting": {
+    "cn": "插入线",
+    "en": "Thrusting Line",
+    "chunk": "chunk-00009-第四章.txt",
+    "chapter": "第四章 反转形态",
+    "chapter_ord": 4,
+    "intra_ord": 109,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "abandoned-baby-top": {
+    "cn": "弃婴顶",
+    "en": "Abandoned Baby Top",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 110,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "abandoned-baby-bottom": {
+    "cn": "弃婴底",
+    "en": "Abandoned Baby Bottom",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 111,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "doji-morning-star": {
+    "cn": "十字启明星",
+    "en": "Doji Morning Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 112,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "doji-evening-star": {
+    "cn": "十字黄昏星",
+    "en": "Doji Evening Star",
+    "chunk": "chunk-00010-第五章.txt",
+    "chapter": "第五章 星线",
+    "chapter_ord": 5,
+    "intra_ord": 113,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "gapping-side-by-side-white": {
+    "cn": "跳空并列阳线",
+    "en": "Gapping Side-by-side White",
+    "chunk": "chunk-00013-第七章.txt",
+    "chapter": "第七章 持续形态",
+    "chapter_ord": 7,
+    "intra_ord": 114,
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0
+    },
+    "updated": "20260616"
+  },
+  "three-mountains": {
+    "cn": "三山顶",
+    "en": "Three Mountains Top",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 200,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 2
+    },
+    "updated": "20260616"
+  },
+  "three-buddha-top": {
+    "cn": "三尊顶",
+    "en": "Three Buddha Top",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 201,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 2
+    },
+    "updated": "20260616"
+  },
+  "three-rivers-bottom": {
+    "cn": "三川底",
+    "en": "Three Rivers Bottom",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 202,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 3
+    },
+    "updated": "20260616"
+  },
+  "inverse-three-buddha": {
+    "cn": "倒三尊底",
+    "en": "Inverse Three Buddha",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 203,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 36
+    },
+    "updated": "20260616"
+  },
+  "rounding-top": {
+    "cn": "圆形顶",
+    "en": "Rounding Top",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 204,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 0
+    },
+    "updated": "20260616"
+  },
+  "pan-bottom": {
+    "cn": "平底锅底",
+    "en": "Pan Bottom",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 205,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 0
+    },
+    "updated": "20260616"
+  },
+  "tower-top": {
+    "cn": "塔形顶",
+    "en": "Tower Top",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 206,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 20
+    },
+    "updated": "20260616"
+  },
+  "tower-bottom": {
+    "cn": "塔形底",
+    "en": "Tower Bottom",
+    "chunk": "chunk-00011-第六章.txt",
+    "chapter": "第六章 其他反转形态",
+    "chapter_ord": 6,
+    "intra_ord": 207,
+    "track": "formation",
+    "status": "verified",
+    "signal_status": "verified",
+    "blocked_at": null,
+    "metrics": {
+      "pos_hit": 1.0,
+      "neg_fpr": 0.0,
+      "real_hits_600519": 11
+    },
+    "updated": "20260616"
+  }
+}

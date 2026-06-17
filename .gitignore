@@ -1,2 +1,4 @@
 .DS_Store
 .meta/
+.cache/
+__pycache__/
