@@ -16,15 +16,23 @@
 
 <br>
 
-```bash
-npx skills add hssqz/japanese-candlestick-skill
-```
-
 **给一个 A 股代码 → 自动取数 → 识别 50 个蜡烛形态 → 复现原书口径的买卖意见 → 老实标注信号强弱与失效位 → 需要时出图。**
 
 </div>
 
 ---
+
+## 装上它
+
+```bash
+# 一键安装（在项目目录里则装到项目，否则装到全局）
+npx skills add hssqz/japanese-candlestick-skill
+
+# 强制全局安装给 Claude Code / Codex
+npx skills add hssqz/japanese-candlestick-skill -g
+```
+
+**安装后请重启 Claude Code / Codex 会话**，skill 才会被重新加载。卸载：`npx skills remove japanese-candlestick`。
 
 ## 为什么做这个
 
@@ -186,18 +194,6 @@ pie showData
 > 每个形态的**真相源**在 `patterns/<slug>/`：构造说明 `construction.md` · 买卖意见 `signal.md` · 规则代码 `rule.py` · 验证报告 `verify-report.md`。前四族是固定窗口蜡烛（1～5 根），长周期图形是数十根的图形相（峰谷检测，识别为启发式、信号偏晚）。
 
 ---
-
-## 装上它
-
-```bash
-# 一键安装（在项目目录里则装到项目，否则装到全局）
-npx skills add hssqz/japanese-candlestick-skill
-
-# 强制全局安装给 Claude Code / Codex
-npx skills add hssqz/japanese-candlestick-skill -g
-```
-
-**安装后请重启 Claude Code / Codex 会话**，skill 才会被重新加载。卸载：`npx skills remove japanese-candlestick`。
 
 ## 怎么问它
 
