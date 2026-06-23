@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 [INPUT]: 依赖 fetch_qfq.load_qfq/load_stock_name 的 Baostock 前复权日线与证券简称、patterns/*/rule.py、patterns/candle.trend_before
-[OUTPUT]: CLI 生成蜡烛形态 HTML 报告; 框选命中窗口、压缩信号矩阵与可视化研判; 可选调用 html_to_png.py 生成 PNG
+[OUTPUT]: CLI 生成蜡烛形态 HTML 报告; 框选命中窗口、就近避让形态名称、压缩信号矩阵与可视化研判; 可选调用 html_to_png.py 生成 PNG
 [POS]: scripts 的可视化编排层, 串联取数、规则扫描、HTML 落盘、信号矩阵/研判摘要与 PNG 渲染
 [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """
@@ -200,6 +200,7 @@ def render_svg(bars: list[dict], hits: list[Hit]) -> str:
         if i % step == 0 or i == count - 1:
             parts.append(f'<text class="axis" text-anchor="middle" x="{x_at(i):.1f}" y="{height-16}">{md(bar["date"])}</text>')
 
+    candle_boxes = []
     for i, bar in enumerate(bars):
         up = bar["close"] >= bar["open"]
         klass = "up" if up else "down"
@@ -211,33 +212,121 @@ def render_svg(bars: list[dict], hits: list[Hit]) -> str:
         body_top = min(y_open, y_close)
         body_h = max(1.0, abs(y_close - y_open))
         fill = "var(--up)" if up else "var(--bg)"
+        candle_boxes.append((x - cw / 2 - 3, y_high - 2, x + cw / 2 + 3, y_low + 2))
         parts.append(f'<line class="wick {klass}" x1="{x:.1f}" y1="{y_high:.1f}" x2="{x:.1f}" y2="{y_low:.1f}"/>')
         parts.append(
             f'<rect class="body {klass}" x="{x-cw/2:.1f}" y="{body_top:.1f}" '
             f'width="{cw:.1f}" height="{body_h:.1f}" fill="{fill}"/>'
         )
 
-    offsets: dict[tuple[int, int], int] = {}
-    for hit in hits:
-        start = hit.end - hit.window + 1
+    for marker in layout_hit_markers(bars, hits, x_at, y_at, cw, left, right, width, height, bottom, candle_boxes):
+        hit = marker["hit"]
         color = marker_color(hit.direction)
-        key = (hit.end, hit.window)
-        layer = offsets.get(key, 0)
-        offsets[key] = layer + 1
-        win = bars[start:hit.end + 1]
-        x1 = x_at(start) - cw / 2 - 5 - layer * 2
-        x2 = x_at(hit.end) + cw / 2 + 5 + layer * 2
-        y1 = y_at(max(bar["high"] for bar in win)) - 7 - layer * 8
-        y2 = y_at(min(bar["low"] for bar in win)) + 7 + layer * 4
         parts.append(
             f'<g class="box"><title>{hit.cn} {fmt(bars[hit.end]["date"])} · {hit.window}根</title>'
-            f'<rect x="{x1:.1f}" y="{y1:.1f}" width="{x2-x1:.1f}" height="{y2-y1:.1f}" '
-            f'stroke="{color}" fill="rgba(255,255,255,.035)"/>'
-            f'<text x="{x1+4:.1f}" y="{max(14, y1-5):.1f}" fill="{color}">{escape(hit.cn)}</text></g>'
+            f'<rect x="{marker["x1"]:.1f}" y="{marker["y1"]:.1f}" '
+            f'width="{marker["x2"]-marker["x1"]:.1f}" height="{marker["y2"]-marker["y1"]:.1f}" '
+            f'stroke="{color}" fill="none"/>'
+            f'<line class="leader" x1="{marker["cx"]:.1f}" y1="{marker["y1"]:.1f}" '
+            f'x2="{marker["label_x"]+marker["label_w"]/2:.1f}" y2="{marker["label_y"]+5:.1f}" stroke="{color}"/>'
+            f'<rect class="label-bg" x="{marker["label_x"]:.1f}" y="{marker["label_y"]-13:.1f}" '
+            f'width="{marker["label_w"]:.1f}" height="17" rx="3" stroke="{color}"/>'
+            f'<text x="{marker["label_x"]+6:.1f}" y="{marker["label_y"]:.1f}" '
+            f'fill="{color}">{escape(hit.cn)}</text></g>'
         )
 
     parts.append("</svg>")
     return "\n".join(parts)
+
+
+def layout_hit_markers(bars, hits, x_at, y_at, cw, left, right, width, height, bottom, candle_boxes) -> list[dict]:
+    placed: list[tuple[float, float, float, float]] = []
+    markers = []
+    for hit in sorted(hits, key=lambda h: (h.end, -h.window, h.slug)):
+        start = hit.end - hit.window + 1
+        win = bars[start:hit.end + 1]
+        x1 = x_at(start) - cw / 2 - 5
+        x2 = x_at(hit.end) + cw / 2 + 5
+        y1 = y_at(max(bar["high"] for bar in win)) - 7
+        y2 = y_at(min(bar["low"] for bar in win)) + 7
+        label_w = label_width(hit.cn)
+        label_x, label_y = place_label(
+            x1 + 4,
+            label_w,
+            max(14, y1 - 5),
+            y2 + 18,
+            left,
+            width - right,
+            height - bottom - 4,
+            placed,
+            candle_boxes,
+        )
+        placed.append((label_x, label_y - 14, label_x + label_w, label_y + 5))
+        markers.append({
+            "hit": hit,
+            "x1": x1,
+            "x2": x2,
+            "y1": y1,
+            "y2": y2,
+            "cx": (x1 + x2) / 2,
+            "label_x": label_x,
+            "label_y": label_y,
+            "label_w": label_w,
+        })
+    return markers
+
+
+def place_label(
+    preferred_x: float,
+    width: float,
+    above_y: float,
+    below_y: float,
+    left: float,
+    right: float,
+    floor: float,
+    placed: list[tuple[float, float, float, float]],
+    candle_boxes: list[tuple[float, float, float, float]],
+) -> tuple[float, float]:
+    y_lanes = []
+    for lane in range(6):
+        y_lanes.append(above_y - lane * 19)
+        y_lanes.append(below_y + lane * 19)
+    shifts = [0, -0.5, 0.5, -1, 1, -1.5, 1.5, -2, 2]
+    fallback = None
+    for y in y_lanes:
+        if y < 14 or y > floor:
+            continue
+        for shift in shifts:
+            x = clamp(preferred_x + width * shift, left, right - width)
+            bbox = (x, y - 14, x + width, y + 5)
+            if any(overlaps(bbox, other, pad=3) for other in placed):
+                continue
+            cost = sum(overlap_area(bbox, box) for box in candle_boxes)
+            if cost == 0:
+                return x, y
+            if fallback is None or cost < fallback[0]:
+                fallback = (cost, x, y)
+    if fallback:
+        return fallback[1], fallback[2]
+    return clamp(preferred_x, left, right - width), clamp(below_y, 14, floor)
+
+
+def label_width(text: str) -> float:
+    return min(150, max(46, sum(12 if ord(ch) > 127 else 7 for ch in text) + 14))
+
+
+def overlaps(a: tuple[float, float, float, float], b: tuple[float, float, float, float], *, pad: float = 0) -> bool:
+    return not (a[2] + pad <= b[0] or b[2] + pad <= a[0] or a[3] + pad <= b[1] or b[3] + pad <= a[1])
+
+
+def overlap_area(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> float:
+    x = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    y = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    return x * y
+
+
+def clamp(value: float, low: float, high: float) -> float:
+    return max(low, min(value, high))
 
 
 def html_doc(code: str, name: str, bars: list[dict], hits: list[Hit]) -> str:
@@ -289,6 +378,7 @@ svg {{ width:100%; height:auto; display:block; }}
 .wick.up,.body.up {{ stroke:var(--up); }} .wick.down,.body.down {{ stroke:var(--down); }}
 .wick {{ stroke-width:1.25; }} .body {{ stroke-width:1.25; }}
 .box rect {{ stroke-width:1.5; rx:3; }} .box text {{ font-size:12px; font-weight:700; }}
+.box .label-bg {{ fill:var(--panel); stroke-width:1; opacity:.94; }} .box .leader {{ stroke-width:1; stroke-dasharray:3 3; opacity:.72; }}
 .empty {{ color:var(--faint); text-align:center; padding:24px; }}
 .verdict {{ padding:12px; color:var(--tx); }}
 .dist {{ display:flex; height:34px; border:1px solid var(--bd); background:rgba(0,0,0,.15); overflow:hidden; font-family:Menlo,Consolas,monospace; font-size:12px; }}
