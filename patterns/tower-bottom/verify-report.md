@@ -106,8 +106,11 @@ ALL GREEN
 - 序列级正例: **4/4 全中** ✔
 - 明确负例 (单调下跌 / 单调上涨 / 随机×2 / 右塔后失效 / 右塔后几乎跌回塔底 / 右塔弱 / 右塔未收复 / 右塔贴高位 / 微型塔): **0 误报** ✔
 - 合成测试 exit 0 ✔; 真实抽样非空且经几何核验 ✔
-- 已标真实队列回放: tower-bottom 20 条样本中当前规则 kept 14 / rejected 6, 已标假阳 5 条均被拒, 已标正确 0 误杀,
-  当前 kept 规则精度为 1.0 ✔
+- 已标真实队列回放: 当前 top10*20 队列中 tower-bottom 20 条样本为
+  8 CORRECT / 10 BORDERLINE / 2 DUPLICATE / 0 FALSE_POSITIVE / 0 WRONG_FAMILY。
+  历史+当前 `rule_regression_corpus.local.csv` 中 tower-bottom 29 条样本, 当前规则 kept 22 / rejected 7,
+  已标 FALSE_POSITIVE 6 条均被拒, 已标 CORRECT 0 误杀; `score_rule_regression.py --gate` 当前 gate_failures=0。
+  弱确认样本保留为 BORDERLINE, 不用坏标签逼规则硬收紧; DUPLICATE 交事件级去重/NMS 消化 ✔
 
 闸门条件满足。**最终 verified 状态交人审裁定**, 本报告不自评。
 
